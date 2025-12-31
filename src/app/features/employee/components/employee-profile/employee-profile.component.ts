@@ -43,13 +43,13 @@ import { RecentActivityComponent } from '../recent-activity/recent-activity.comp
                   subtitle="Basic information about the employee."
                   (save)="onSave('Employee')">
                   
-                  <!-- Tier Field (Top Right) -->
-                  <div class="absolute top-0 right-0 mt-[-4px] mr-[120px] flex items-center gap-2">
+                  <!-- Tier Field (Projected into Header) -->
+                  <div header-actions class="flex items-center gap-2">
                     <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">TIER</span>
                     <input type="text" [value]="data.employee.tier" readonly class="input input-bordered input-sm w-32 bg-white text-slate-600 border-slate-200" />
                   </div>
 
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 relative">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                     <!-- Employee ID -->
                     <div class="form-control">
                       <label class="label pt-0 pb-2"><span class="label-text font-medium text-slate-500 text-sm">Employee ID</span></label>

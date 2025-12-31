@@ -14,10 +14,15 @@ import { CommonModule } from '@angular/common';
             <p class="text-sm text-slate-500 mt-1">{{ subtitle() }}</p>
           }
         </div>
-        <!-- Save Button (Requested by User) -->
-        <button class="btn btn-sm bg-slate-800 hover:bg-slate-700 text-white border-none min-w-[100px]" (click)="save.emit()">
-          Save
-        </button>
+        
+        <!-- Header Actions Slot -->
+        <div class="flex items-center gap-4">
+          <ng-content select="[header-actions]"></ng-content>
+          <!-- Save Button (Requested by User) -->
+          <button class="btn btn-sm bg-slate-800 hover:bg-slate-700 text-white border-none min-w-[100px]" (click)="save.emit()">
+            Save
+          </button>
+        </div>
       </div>
       
       <div>
