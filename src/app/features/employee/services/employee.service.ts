@@ -1,69 +1,47 @@
-import { Injectable, signal } from '@angular/core';
-import { Observable, of, throwError } from 'rxjs';
-import { delay, catchError } from 'rxjs/operators';
+import { Injectable, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { EmployeeData } from '../models/employee.model';
 
 @Injectable({
     providedIn: 'root'
 })
 export class EmployeeService {
-    // Mock data matching the JSON structure
-    private mockData: EmployeeData = {
-        employee: {
-            employeeId: "EMP1001",
-            fullName: "Zohaib Zameer",
-            gender: "Male",
-            email: "zohaib.zameer@example.com",
-            contactNumber: "9876543210",
-            tier: "A-z -0-9",
-            referencedBy: "John Doe",
-            referencedByNumber: "9876543210"
-        },
-        employment: {
-            department: "IT",
-            designation: "Senior Software Engineer",
-            employmentType: "FULL_TIME"
-        },
-        bank: {
-            aadharNumber: "123412341234",
-            panNumber: "ABCDE1234F",
-            bankAccountNo: "123456789012",
-            ifscCode: "SBIN0001234"
-        },
-        emergencyContacts: [
-            {
-                contactName: "Ahmed Zameer",
-                contactNumber: "9123456789",
-                relationship: "Father"
-            },
-            {
-                contactName: "Sara Zameer",
-                contactNumber: "9988776655",
-                relationship: "Spouse"
-            }
-        ],
-        documents: [
-            {
-                documentType: "PHOTO",
-                fileName: "photo_emp1001.jpg",
-                filePath: "/uploads/employees/EMP1001/photo.jpg"
-            },
-            {
-                documentType: "AADHAR",
-                fileName: "aadhar_emp1001.pdf",
-                filePath: "/uploads/employees/EMP1001/aadhar.pdf"
-            }
-        ]
-    };
+    private http = inject(HttpClient);
+    private apiUrl = 'http://localhost:8080/api';
 
-    // Simulate HTTP call
-    getEmployeeData(): Observable<EmployeeData> {
-        return of(this.mockData).pipe(
-            delay(500), // Simulate network latency
-            catchError(err => {
-                console.error('Error fetching employee data', err);
-                return throwError(() => new Error('Failed to fetch employee data'));
-            })
-        );
+    // Get Next Employee ID based on Tier
+    getNextEmpId(tier: string): Observable<string> {
+        return this.http.get(`${this.apiUrl}/employee/getNextEmpId?tier=${tier}`, { responseType: 'text' });
+    }
+
+    // Global Registration (Save Employee button)
+    registerEmployee(data: EmployeeData): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employees/register`, data);
+    }
+
+    // Modular Section Saves
+    savePersonalDetails(id: string, data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/personalDetails?id=${id}`, data);
+    }
+
+    saveEmergencyContact(id: string, data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/emergencyContact?id=${id}`, data);
+    }
+
+    saveEmploymentDetails(id: string, data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/employmentDetails?id=${id}`, data);
+    }
+
+    saveBankDetails(id: string, data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/bankDetails?id=${id}`, data);
+    }
+
+    saveDocuments(id: string, formData: FormData): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/documents?id=${id}`, formData);
+    }
+
+    saveStatus(id: string, data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/status?id=${id}`, data);
     }
 }
