@@ -1,0 +1,82 @@
+<div class="max-w-7xl mx-auto p-6 bg-gray-50">
+  <h1 class="text-2xl font-semibold mb-6">Employee Registration</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="grid grid-cols-3 gap-6">
+
+    <!-- LEFT SECTION -->
+    <div class="col-span-2 space-y-6">
+
+      <!-- Personal Details -->
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="font-semibold mb-4">Personal Details</h2>
+
+        <div formGroupName="employee" class="grid grid-cols-3 gap-4">
+          <input formControlName="employeeId" placeholder="Employee ID" class="input"/>
+          <input formControlName="fullName" placeholder="Full Name" class="input"/>
+          <select formControlName="gender" class="input">
+            <option value="">Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+
+          <input formControlName="email" placeholder="Email" class="input col-span-2"/>
+          <input formControlName="contactNumber" placeholder="Contact Number" class="input"/>
+        </div>
+      </div>
+
+      <!-- Employment Details -->
+      <div class="bg-white p-6 rounded shadow" formGroupName="employment">
+        <h2 class="font-semibold mb-4">Employment Details</h2>
+
+        <div class="grid grid-cols-3 gap-4">
+          <input formControlName="department" placeholder="Department" class="input"/>
+          <input formControlName="designation" placeholder="Designation" class="input"/>
+          <select formControlName="employmentType" class="input">
+            <option>FULL_TIME</option>
+            <option>CONTRACT</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bank Details -->
+      <div class="bg-white p-6 rounded shadow" formGroupName="bank">
+        <h2 class="font-semibold mb-4">Bank & ID Details</h2>
+
+        <div class="grid grid-cols-3 gap-4">
+          <input formControlName="aadharNumber" placeholder="Aadhar Number" class="input"/>
+          <input formControlName="panNumber" placeholder="PAN Number" class="input"/>
+          <input formControlName="bankAccountNo" placeholder="Account No" class="input"/>
+          <input formControlName="ifscCode" placeholder="IFSC Code" class="input"/>
+        </div>
+      </div>
+
+      <!-- Emergency Contact -->
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="font-semibold mb-4">Emergency Contact</h2>
+
+        <div formArrayName="emergencyContacts">
+          <div [formGroupName]="0" class="grid grid-cols-3 gap-4">
+            <input formControlName="contactName" placeholder="Contact Name" class="input"/>
+            <input formControlName="contactNumber" placeholder="Contact Number" class="input"/>
+            <input formControlName="relationship" placeholder="Relationship" class="input"/>
+          </div>
+        </div>
+      </div>
+
+      <button class="bg-blue-600 text-white px-6 py-2 rounded">
+        Save Employee
+      </button>
+    </div>
+
+    <!-- RIGHT ACTIVITY PANEL -->
+    <div class="bg-white p-6 rounded shadow">
+      <h3 class="font-semibold mb-4">Recent Activity</h3>
+      <ul class="text-sm text-gray-600 space-y-3">
+        <li>New employee added</li>
+        <li>Resume uploaded</li>
+        <li>Probation confirmed</li>
+      </ul>
+    </div>
+
+  </form>
+</div>

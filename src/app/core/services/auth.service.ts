@@ -4,6 +4,12 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class AuthService {
+  isLoggedIn(): boolean {
+    return true;
+  }
 
-  constructor() { }
+
+  hasPermission(permission: string): boolean {
+    return true;
+  }
 }
