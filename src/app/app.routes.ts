@@ -7,5 +7,9 @@ export const routes: Routes = [
     {
         path: 'attendance',
         loadChildren: () => import('./features/attendance/attendance.routes').then(m => m.ATTENDANCE_ROUTES)
+    },
+    {
+        path: 'payroll',
+        loadChildren: () => import('./features/payroll/payroll.routes').then(m => m.PAYROLL_ROUTES)
     }
 ];

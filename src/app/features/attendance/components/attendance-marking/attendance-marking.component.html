@@ -90,7 +90,7 @@
                     </svg>
                 </div>
 
-                <div class="flex flex-col lg:flex-row gap-6">
+                <div class="flex flex-col lg:flex-row gap-6 items-start">
                     <!-- Avatar & Info -->
                     <div class="flex items-start gap-4 min-w-[200px]">
                         <div class="avatar">
@@ -102,57 +102,95 @@
                         <div>
                             <h3 class="font-bold text-gray-900">{{ row.get('employeeName')?.value }}</h3>
                             <p class="text-xs text-gray-500">{{ row.get('designation')?.value }}</p>
+                            <p class="text-[10px] text-gray-400 font-mono mt-1">{{ row.get('employeeId')?.value }}</p>
                         </div>
                     </div>
 
-                    <!-- Inputs Grid -->
-                    <div class="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+                    <!-- Main Controls Grid -->
+                    <div class="flex-1 space-y-4 w-full">
 
-                        <!-- Status -->
-                        <div class="form-control w-full">
-                            <label class="label pt-0 pb-1">
-                                <span class="label-text text-xs text-gray-500 font-semibold">Status</span>
-                            </label>
-                            <select formControlName="status"
-                                class="select select-bordered select-sm w-full bg-white border-gray-300 focus:border-blue-500 rounded-lg">
-                                <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
-                            </select>
+                        <!-- Top Row: Status, Shift, Results -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                            <!-- Status -->
+                            <div class="form-control w-full">
+                                <label class="label pt-0 pb-1">
+                                    <span class="label-text text-xs text-gray-500 font-semibold">Status</span>
+                                </label>
+                                <select formControlName="status"
+                                    class="select select-bordered select-sm w-full bg-white border-gray-300 focus:border-blue-500 rounded-lg">
+                                    <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+                                </select>
+                            </div>
+
+                            <!-- Shift -->
+                            <div class="form-control w-full">
+                                <label class="label pt-0 pb-1">
+                                    <span class="label-text text-xs text-gray-500 font-semibold">Shift</span>
+                                </label>
+                                <select formControlName="shift"
+                                    class="select select-bordered select-sm w-full bg-white border-gray-300 focus:border-blue-500 rounded-lg">
+                                    <option *ngFor="let s of shifts" [value]="s.value">{{ s.label }}</option>
+                                </select>
+                            </div>
+
+                            <!-- Calculated: Total Hours -->
+                            <div class="form-control w-full">
+                                <label class="label pt-0 pb-1">
+                                    <span class="label-text text-xs text-gray-500 font-semibold">Total Hours</span>
+                                </label>
+                                <div
+                                    class="input input-sm input-bordered bg-gray-50 text-gray-700 font-mono flex items-center">
+                                    {{ row.get('totalWorkingHours')?.value }} hrs
+                                </div>
+                            </div>
+
+                            <!-- Calculated: Overtime -->
+                            <div class="form-control w-full">
+                                <label class="label pt-0 pb-1">
+                                    <span class="label-text text-xs text-gray-500 font-semibold">Overtime</span>
+                                </label>
+                                <div class="input input-sm input-bordered bg-gray-50 text-gray-700 font-mono flex items-center font-bold"
+                                    [class.text-green-600]="row.get('overTimeHours')?.value > 0">
+                                    {{ row.get('overTimeHours')?.value }} hrs
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Check In -->
-                        <div class="form-control w-full">
-                            <label class="label pt-0 pb-1">
-                                <span class="label-text text-xs text-gray-500 font-semibold">Check-in</span>
-                            </label>
-                            <input type="time" formControlName="checkInTime"
-                                class="input input-bordered input-sm w-full bg-white border-gray-300 focus:border-blue-500 rounded-lg" />
+                        <!-- Time Logs & Breaks Section -->
+                        <div class="w-full bg-slate-50 rounded-lg p-3 border border-slate-100">
+                            <div
+                                class="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider flex justify-between items-center">
+                                <span>Time Logs (Check-In / Out)</span>
+                                <button type="button" (click)="addBreak(row)"
+                                    class="btn btn-xs btn-outline btn-primary gap-1">
+                                    + Add Break/Session
+                                </button>
+                            </div>
+
+                            <div formArrayName="logs" class="space-y-2">
+                                <div *ngFor="let log of getLogsArray(row).controls; let j = index" [formGroupName]="j"
+                                    class="flex gap-2 items-center flex-wrap">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] text-gray-400 w-8">IN</span>
+                                        <input type="time" formControlName="checkIn"
+                                            class="input input-bordered input-xs bg-white" />
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] text-gray-400 w-8">OUT</span>
+                                        <input type="time" formControlName="checkOut"
+                                            class="input input-bordered input-xs bg-white" />
+                                    </div>
+
+                                    <button *ngIf="getLogsArray(row).controls.length > 1" (click)="removeBreak(row, j)"
+                                        class="btn btn-ghost btn-xs text-red-400 hover:text-red-600 ml-auto">
+                                        Remove
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Check Out -->
+                        <!-- Notes Footer -->
                         <div class="form-control w-full">
-                            <label class="label pt-0 pb-1">
-                                <span class="label-text text-xs text-gray-500 font-semibold">Check-out</span>
-                            </label>
-                            <input type="time" formControlName="checkOutTime"
-                                class="input input-bordered input-sm w-full bg-white border-gray-300 focus:border-blue-500 rounded-lg" />
-                        </div>
-
-                        <!-- Shift -->
-                        <div class="form-control w-full">
-                            <label class="label pt-0 pb-1">
-                                <span class="label-text text-xs text-gray-500 font-semibold">Shift</span>
-                            </label>
-                            <select formControlName="shift"
-                                class="select select-bordered select-sm w-full bg-white border-gray-300 focus:border-blue-500 rounded-lg">
-                                <option *ngFor="let s of shifts" [value]="s.value">{{ s.label }}</option>
-                            </select>
-                        </div>
-
-                        <!-- Notes (Full Width) -->
-                        <div class="col-span-1 md:col-span-2 lg:col-span-4 form-control w-full">
-                            <label class="label pt-0 pb-1">
-                                <span class="label-text text-xs text-gray-500 font-semibold">Notes</span>
-                            </label>
                             <input type="text" formControlName="notes" placeholder="Add notes..."
                                 class="input input-bordered input-sm w-full bg-white border-gray-300 focus:border-blue-500 rounded-lg" />
                         </div>

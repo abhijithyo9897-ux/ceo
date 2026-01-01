@@ -1,0 +1,84 @@
+<div class="p-4 max-w-[1920px] mx-auto space-y-4 font-sans text-slate-800 bg-white min-h-screen">
+
+    <!-- Table Header (Mimicking Title) -->
+    <div class="flex justify-between items-center pb-4 border-b border-gray-300">
+        <h1 class="text-xl font-bold">The Version with regular Pay + Over time and ETC</h1>
+        <div class="flex gap-2">
+            <button (click)="loadData()" class="btn btn-xs btn-outline">Refresh</button>
+            <div class="badge badge-lg badge-neutral">Total Cash Payout: {{ calculateTotalCash() |
+                currency:'INR':'symbol':'1.0-0' }}</div>
+        </div>
+    </div>
+
+    <!-- Main Table Container -->
+    <div class="overflow-x-auto border border-black">
+        <table class="table table-xs w-full text-center border-collapse">
+            <!-- Header -->
+            <thead class="bg-gray-200 text-black font-bold text-[10px] leading-tight sticky top-0 uppercase">
+                <tr class="h-16 align-bottom border-b border-black">
+                    <th class="border-r border-black w-8 px-1">Sr no</th>
+                    <th class="border-r border-black w-32 px-1 text-left">Emp Name</th>
+
+                    <th class="border-r border-black px-1 w-16">Over time Hours</th>
+                    <th class="border-r border-black px-1 w-12">Over time Day</th>
+                    <th class="border-r border-black px-1 w-12">PDays</th>
+
+                    <th class="border-r border-black px-1 w-20">Salary Package</th>
+                    <th class="border-r border-black px-1 w-20">Basic Salary</th>
+                    <th class="border-r border-black px-1 w-20">Over Time</th>
+                    <th class="border-r border-black px-1 w-16">Reward Amount</th>
+                    <th class="border-r border-black px-1 w-16">us Month Sallary Diff Am</th>
+
+                    <th class="border-r border-black px-1 w-20">Gross Salary</th>
+
+                    <th class="border-r border-black px-1 w-16">Loan Install ment</th>
+                    <th class="border-r border-black px-1 w-20">Advance Salary</th>
+                    <th class="border-r border-black px-1 w-16">SHORT TIME AMOUNT</th>
+                    <th class="border-r border-black px-1 w-16">Chq Amount no1</th>
+                    <th class="border-r border-black px-1 w-16">ce Form 7 To 22</th>
+                    <th class="border-r border-black px-1 w-12">EPF</th>
+                    <th class="border-r border-black px-1 w-12">ESI</th>
+                    <th class="border-r border-black px-1 w-20">Total Deduction</th>
+
+                    <th class="px-2 w-20">Cash</th>
+                </tr>
+            </thead>
+            <!-- Body -->
+            <tbody class="text-[11px] text-black">
+                <tr *ngFor="let record of salaryRecords()" class="border-b border-black hover:bg-yellow-50 h-8">
+                    <td class="border-r border-black text-center">{{ record.sNo }}</td>
+                    <td class="border-r border-black text-left px-2 font-semibold whitespace-nowrap uppercase">{{
+                        record.employeeName }}</td>
+
+                    <td class="border-r border-black bg-gray-50">{{ record.overTimeHours | number:'1.2-2' }}</td>
+                    <td class="border-r border-black bg-gray-50">{{ record.overTimeDays | number:'1.2-2' }}</td>
+                    <td class="border-r border-black bg-gray-50">{{ record.pDays | number:'1.2-2' }}</td>
+
+                    <td class="border-r border-black">{{ record.salaryPackage }}</td>
+                    <td class="border-r border-black">{{ record.basicSalary }}</td>
+                    <td class="border-r border-black">{{ record.overTimeAmount }}</td>
+                    <td class="border-r border-black">{{ record.rewardAmount }}</td>
+                    <td class="border-r border-black">{{ record.prevMonthDiff }}</td>
+
+                    <td class="border-r border-black font-bold bg-gray-100">{{ record.grossSalary }}</td>
+
+                    <td class="border-r border-black">{{ record.loanInstallment }}</td>
+                    <td class="border-r border-black">{{ record.advanceSalary }}</td>
+                    <td class="border-r border-black">{{ record.shortTimeAmount }}</td>
+                    <td class="border-r border-black">{{ record.chqAmount }}</td>
+                    <td class="border-r border-black">{{ record.form7To22 }}</td>
+                    <td class="border-r border-black">{{ record.epf }}</td>
+                    <td class="border-r border-black">{{ record.esi }}</td>
+
+                    <td class="border-r border-black font-bold">{{ record.totalDeduction }}</td>
+
+                    <td class="font-bold">{{ record.cash }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="isLoading()" class="flex justify-center p-8">
+        <span class="loading loading-spinner loading-lg text-primary"></span>
+    </div>
+</div>

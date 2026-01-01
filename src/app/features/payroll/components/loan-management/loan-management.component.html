@@ -1,0 +1,193 @@
+<div class="p-6 max-w-7xl mx-auto space-y-8 font-sans text-slate-800 bg-gray-50 min-h-screen">
+
+    <!-- Header -->
+    <div class="flex justify-between items-end">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Advance Salary Sheet</h1>
+            <p class="text-gray-500 mt-1">Manage staff advances and loans.</p>
+        </div>
+        <button (click)="showAdvanceForm.set(!showAdvanceForm())"
+            class="btn bg-slate-800 hover:bg-slate-900 text-white gap-2 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            {{ showAdvanceForm() ? 'Hide Form' : 'Give Advance' }}
+        </button>
+    </div>
+
+    <!-- Give Advance Form (Collapsible) -->
+    <div *ngIf="showAdvanceForm()"
+        class="bg-white border border-gray-200 rounded-xl p-8 shadow-lg animate-in fade-in slide-in-from-top-4 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+        <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            New Advance / Loan Entry
+        </h2>
+
+        <form [formGroup]="advanceForm" (ngSubmit)="onSaveLoan()"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
+
+            <div class="form-control w-full">
+                <label class="label pt-0"><span class="label-text font-bold text-gray-700">Employee</span></label>
+                <input type="text" formControlName="employeeId"
+                    class="input input-bordered w-full focus:border-blue-500" placeholder="Enter Emp ID or Name" />
+                <label class="label pt-1"><span class="label-text-alt text-gray-400">Search by code or
+                        name</span></label>
+            </div>
+
+            <div class="form-control w-full">
+                <label class="label pt-0"><span class="label-text font-bold text-gray-700">Type</span></label>
+                <select formControlName="type" class="select select-bordered w-full focus:border-blue-500">
+                    <option value="Low">Advance Salary to Staff (Low)</option>
+                    <option value="Heavy">Advance to Staff (Heavy Loan)</option>
+                </select>
+                <label class="label pt-1"><span class="label-text-alt text-gray-400">Determines limit and
+                        approval</span></label>
+            </div>
+
+            <div class="form-control w-full">
+                <label class="label pt-0"><span class="label-text font-bold text-gray-700">Amount</span></label>
+                <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-bold">₹</span>
+                    <input type="number" formControlName="amount"
+                        class="input input-bordered w-full pl-8 focus:border-blue-500" placeholder="0.00" />
+                </div>
+            </div>
+
+            <div class="form-control w-full">
+                <label class="label pt-0"><span class="label-text font-bold text-gray-700">Deduction Plan</span></label>
+                <div class="flex flex-col gap-2 p-1">
+                    <label class="label cursor-pointer justify-start gap-2 py-0">
+                        <input type="radio" formControlName="deductionType" value="Auto"
+                            class="radio radio-primary radio-sm" />
+                        <span class="label-text">Auto Monthly Deduction</span>
+                    </label>
+                    <label class="label cursor-pointer justify-start gap-2 py-0">
+                        <input type="radio" formControlName="deductionType" value="Block"
+                            class="radio radio-primary radio-sm" />
+                        <span class="label-text">Loan Block (Notify Only)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-control w-full col-span-1 md:col-span-2 lg:col-span-4"
+                *ngIf="advanceForm.get('deductionType')?.value === 'Auto'">
+                <div class="bg-blue-50 p-4 rounded-lg flex items-center gap-4 border border-blue-100">
+                    <div class="form-control flex-1 max-w-xs">
+                        <label class="label pt-0"><span class="label-text font-bold text-blue-900">Monthly Deduction
+                                Amount</span></label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-500 font-bold">₹</span>
+                            <input type="number" formControlName="autoDeductionAmount"
+                                class="input input-bordered w-full pl-8 border-blue-200 focus:border-blue-500" />
+                        </div>
+                    </div>
+                    <div class="text-sm text-blue-800 flex-1">
+                        <p class="font-bold">Note:</p>
+                        <p>This amount will be automatically deducted from the Gross Salary every month until the loan
+                            is cleared.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 flex justify-end gap-3 pt-4 border-t border-gray-100">
+                <button type="button" (click)="showAdvanceForm.set(false)"
+                    class="btn btn-ghost hover:bg-gray-100">Cancel</button>
+                <button type="submit" [disabled]="advanceForm.invalid" class="btn btn-primary px-8">Confirm &
+                    Issue</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Loan List / Advance Salary Sheet -->
+    <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+        <div class="px-8 py-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+            <h3 class="font-bold text-gray-800 text-lg">Active Advances & Loans</h3>
+            <div class="flex gap-2">
+                <input type="text" placeholder="Search..." class="input input-sm input-bordered bg-white" />
+                <button class="btn btn-sm btn-outline">Filter</button>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="table w-full">
+                <thead
+                    class="bg-gray-50 text-gray-500 font-bold uppercase text-[11px] tracking-wider border-b border-gray-200">
+                    <tr>
+                        <th class="py-4 pl-8">Serial</th>
+                        <th class="py-4">Employee</th>
+                        <th class="py-4">Type</th>
+                        <th class="py-4 text-right">Total Amount</th>
+                        <th class="py-4 text-right">Paid</th>
+                        <th class="py-4 text-right">Balance</th>
+                        <th class="py-4">Deduction Plan</th>
+                        <th class="py-4 text-center">Status</th>
+                        <th class="py-4 pr-8 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    <tr *ngFor="let loan of loans(); let i = index"
+                        class="hover:bg-slate-50 border-b border-gray-50 last:border-none group transition-colors">
+                        <td class="pl-8 font-mono text-gray-400">{{ i + 1 }}</td>
+                        <td>
+                            <div class="font-bold text-gray-900">John Doe</div> <!-- Mock Name -->
+                            <div class="text-xs font-mono text-gray-500">{{ loan.employeeId }}</div>
+                        </td>
+                        <td>
+                            <div class="badge gap-2 font-medium" [class.badge-primary]="loan.type === 'Heavy'"
+                                [class.badge-secondary]="loan.type === 'Low'">
+                                {{ loan.type === 'Heavy' ? 'LOAN' : 'ADVANCE' }}
+                            </div>
+                        </td>
+                        <td class="text-right font-mono font-bold text-gray-700">{{ loan.totalAmount | currency:'INR' }}
+                        </td>
+                        <td class="text-right font-mono text-green-600">{{ loan.amountPaid | currency:'INR' }}</td>
+                        <td class="text-right font-mono text-red-600 font-bold bg-red-50/50 rounded-lg px-2">{{
+                            (loan.totalAmount - loan.amountPaid) | currency:'INR' }}</td>
+                        <td>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-xs font-bold uppercase text-gray-600">{{ loan.monthlyDeductionType
+                                    }}</span>
+                                <span *ngIf="loan.monthlyDeductionType === 'Auto'"
+                                    class="text-[10px] text-gray-400 font-mono">
+                                    {{ loan.autoDeductionAmount | currency:'INR' }}/mo
+                                </span>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <span *ngIf="loan.isBlocked"
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                BLOCKED
+                            </span>
+                            <span *ngIf="!loan.isBlocked"
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                Active
+                            </span>
+                        </td>
+                        <td class="pr-8 text-right">
+                            <button (click)="toggleBlock(loan)" class="btn btn-xs btn-outline btn-square"
+                                [class.btn-error]="!loan.isBlocked" [class.btn-success]="loan.isBlocked"
+                                title="Toggle Block">
+                                <svg *ngIf="!loan.isBlocked" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                                </svg>
+                                <svg *ngIf="loan.isBlocked" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
