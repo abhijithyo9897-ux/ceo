@@ -1,14 +1,13 @@
 import { Component, ChangeDetectionStrategy, inject, signal, effect } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, FormControl, FormArray } from '@angular/forms';
+import { DatePipe } from '@angular/common';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, FormArray } from '@angular/forms';
 import { AttendanceService } from '../../services/attendance.service';
 import { AttendanceRecord, SHIFTS, ATTENDANCE_STATUSES } from '../../models/attendance.model';
-import { SectionHeaderComponent } from '../../../../shared/components/section-header/section-header.component'; // Hypothetical shared component use or we build local header
 
 @Component({
     selector: 'app-attendance-marking',
     standalone: true,
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, DatePipe], // Add dependencies
+    imports: [FormsModule, ReactiveFormsModule, DatePipe],
     templateUrl: './attendance-marking.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -60,15 +59,13 @@ export class AttendanceMarkingComponent {
             error: (err) => {
                 console.error(err);
                 this.isLoading.set(false);
-                // For demo/dev purposes if API fails, ignore or mock
-                // this.mockData(); 
             }
         });
     }
 
     initForm(data: AttendanceRecord[]) {
         this.rows.clear();
-        data.forEach(emp => {
+        data.forEach((emp) => {
             // Ensure logs exist (migration from simple verify)
             let logs = emp.logs || [];
             if (logs.length === 0 && emp.checkInTime) {
@@ -135,7 +132,7 @@ export class AttendanceMarkingComponent {
 
     calculateHours(row: FormGroup) {
         const logs = row.get('logs')?.value as any[];
-        const shiftVal = row.get('shift')?.value;
+        // const shiftVal = row.get('shift')?.value; // Unused 
 
         let totalMinutes = 0;
 
