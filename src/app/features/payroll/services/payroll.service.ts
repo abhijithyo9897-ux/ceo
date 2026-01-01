@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of, delay } from 'rxjs';
 import { SalarySheetRecord, LoanRecord } from '../models/payroll.model';
@@ -7,8 +7,8 @@ import { SalarySheetRecord, LoanRecord } from '../models/payroll.model';
     providedIn: 'root'
 })
 export class PayrollService {
+    private http = inject(HttpClient);
 
-    // Mock Data mimicking the image exactly
     private mockSalaryData: SalarySheetRecord[] = [
         {
             sNo: 1, id: 'EMP001', employeeName: 'SANJAY KUMAR',
@@ -77,17 +77,25 @@ export class PayrollService {
 
     ];
 
-    constructor(private http: HttpClient) { }
-
     getSalarySheet(): Observable<SalarySheetRecord[]> {
-        // In real app: return this.http.get<SalarySheetRecord[]>('/api/payroll/salary-sheet');
         return of(this.mockSalaryData).pipe(delay(500));
     }
 
     getLoans(): Observable<LoanRecord[]> {
-        // Mock
+        // Updated Mock Data for "Advance Salary Table"
         return of([
-            { id: '1', employeeId: 'EMP001', type: 'Heavy', totalAmount: 5000, amountPaid: 0, monthlyDeductionType: 'Auto', autoDeductionAmount: 500, isBlocked: false, issuedDate: '2025-01-01' },
+            {
+                id: '1', serialNumber: 1, month: 'Dec 2025', totalWorkingDays: 31,
+                employeeId: 'EMP001', name: 'SANJAY KUMAR', department: 'IT',
+                payDays: 31, salaryPackage: 9000, advance7To22: 5000, paidAmount: 0,
+                type: 'Heavy', isBlocked: false
+            },
+            {
+                id: '2', serialNumber: 2, month: 'Dec 2025', totalWorkingDays: 31,
+                employeeId: 'EMP005', name: 'ASHOK KUMAR', department: 'Production',
+                payDays: 29, salaryPackage: 9700, advance7To22: 3000, paidAmount: 1000,
+                type: 'Heavy', isBlocked: false
+            }
         ] as LoanRecord[]).pipe(delay(500));
     }
 }

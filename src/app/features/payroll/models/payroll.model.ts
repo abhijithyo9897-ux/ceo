@@ -1,53 +1,57 @@
 export type SalaryTier = 'Tier A' | 'Tier 1' | 'Tier 2' | 'Tier 3' | 'Tier 4';
 
 export interface SalaryStructure {
-    basicSalary: number; // For Tier A, this is default
-    dailyRate?: number; // Calculated or fixed
-    hourlyRate?: number; // Calculated or fixed
+    basicSalary: number;
+    dailyRate?: number;
+    hourlyRate?: number;
 }
 
+// Updated to match "Advance Salary Table" requirements
 export interface LoanRecord {
     id: string;
-    employeeId: string;
-    type: 'Heavy' | 'Low'; // Heavy (Staff Advance), Low (Salary Advance)
-    totalAmount: number;
-    amountPaid: number;
-    monthlyDeductionType: 'Auto' | 'Block';
+    serialNumber: number;
+    month: string; // e.g. "Dec 2025"
+    totalWorkingDays: number;
+
+    employeeId: string; // Employee code
+    name: string;
+    department: string;
+
+    payDays: number;
+    salaryPackage: number;
+
+    advance7To22: number; // "Advance from 7 to 22"
+    paidAmount: number; // "Paid Amount"
+
+    // Internal fields for logic (optional now or kept for form)
+    type?: 'Heavy' | 'Low';
+    monthlyDeductionType?: 'Auto' | 'Block';
     autoDeductionAmount?: number;
-    isBlocked: boolean; // If Blocked, notified on employee
-    issuedDate: string;
+    isBlocked?: boolean;
 }
 
 export interface SalarySheetRecord {
-    sNo: number; // Sr No
+    sNo: number;
     id: string;
     employeeName: string;
-
-    // Time Data
-    overTimeHours: number; // Over time Hours
-    overTimeDays: number; // Over time Day
-    pDays: number; // PDays
-
-    // Earnings
+    overTimeHours: number;
+    overTimeDays: number;
+    pDays: number;
     salaryPackage: number;
     basicSalary: number;
-    overTimeAmount: number; // Over Time
+    overTimeAmount: number;
     rewardAmount: number;
-    prevMonthDiff: number; // us Month Sallary Diff ?? (Image text cut off, likely 'Previous Month Salary Diff')
-
+    prevMonthDiff: number;
     grossSalary: number;
-
-    // Deductions
     loanInstallment: number;
-    advanceSalary: number; // Advance Salary
-    shortTimeAmount: number; // SHORT TIME AMOUNT
-    chqAmount: number; // Chq Amount no1
-    form7To22: number; // Form 7 To 22 (Advance)
+    advanceSalary: number;
+    shortTimeAmount: number;
+    chqAmount: number;
+    form7To22: number;
     epf: number;
     esi: number;
-
     totalDeduction: number;
-    cash: number; // Cash (Final Net)
+    cash: number;
 }
 
 export const SALARY_TIERS = [
