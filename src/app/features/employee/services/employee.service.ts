@@ -21,27 +21,27 @@ export class EmployeeService {
     }
 
     // Modular Section Saves
-    savePersonalDetails(id: string, data: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/employee/personalDetails?id=${id}`, data);
+    savePersonalDetails(data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/personalDetails`, data);
     }
 
-    saveEmergencyContact(id: string, data: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/employee/emergencyContact?id=${id}`, data);
+    saveEmergencyContact( data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/emergencyContact`, data);
     }
 
-    saveEmploymentDetails(id: string, data: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/employee/employmentDetails?id=${id}`, data);
+    saveEmploymentDetails(data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/employmentDetails`, data);
     }
 
-    saveBankDetails(id: string, data: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/employee/bankDetails?id=${id}`, data);
+    saveBankDetails(data: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/bankDetails`, data);
     }
 
-    saveDocuments(id: string, formData: FormData): Observable<any> {
-        return this.http.post(`${this.apiUrl}/employee/documents?id=${id}`, formData);
+    saveDocuments(formData: FormData): Observable<any> {
+        return this.http.post(`${this.apiUrl}/employee/documents`, formData);
     }
 
-    saveStatus(id: string, data: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/employee/status?id=${id}`, data);
+    saveStatus(data: any): Observable<any> {
+        return this.http.patch(`${this.apiUrl}/employee/status`, data);
     }
 }

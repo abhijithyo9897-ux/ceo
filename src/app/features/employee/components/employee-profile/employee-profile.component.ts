@@ -5,6 +5,7 @@ import { EmployeeService } from '../../services/employee.service';
 import { SectionHeaderComponent } from '../../../../shared/components/section-header/section-header.component';
 import { SidebarComponent } from '../../../../core/layout/sidebar/sidebar.component';
 import { RecentActivityComponent } from '../recent-activity/recent-activity.component';
+import { HttpResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-employee-profile',
@@ -123,8 +124,13 @@ export class EmployeeProfileComponent implements OnInit {
 
   // Business Logic: Fetch ID based on Tier
   fetchEmployeeId(tier: string) {
+
+        console.log('Fetched Employee ID:fetchEmployeeId');
     this.employeeService.getNextEmpId(tier).subscribe({
       next: (id) => {
+        console.log('Fetched Employee ID:');
+        console.log('Fetched Employee ID:', id);
+
         this.empForm.get('employee.employeeId')?.setValue(id);
       },
       error: (err) => console.error('Failed to fetch ID', err)
@@ -169,32 +175,70 @@ export class EmployeeProfileComponent implements OnInit {
 
     switch (sectionName) {
       case 'Employee':
-        sub$ = this.employeeService.savePersonalDetails(empId, formData.employee);
+        sub$ = this.employeeService.savePersonalDetails(formData.employee);
         break;
       case 'Emergency Contact':
-        sub$ = this.employeeService.saveEmergencyContact(empId, formData.emergencyContacts);
+        const emergencyContactsRequest: any = {
+          employee: {
+            employeeId: empId
+          },
+          emergencyContacts: formData.emergencyContacts
+        };
+        sub$ = this.employeeService.saveEmergencyContact(emergencyContactsRequest);
         break;
       case 'Employment':
-        sub$ = this.employeeService.saveEmploymentDetails(empId, formData.employment);
+         const employmentRequest: any = {
+          employee: {
+            employeeId: empId
+          },
+          employment: formData.employment
+        };
+        sub$ = this.employeeService.saveEmploymentDetails(employmentRequest);
         break;
       case 'Bank':
-        sub$ = this.employeeService.saveBankDetails(empId, formData.bank);
+
+         const bankDetailsRequest: any = {
+          employee: {
+            employeeId: empId
+          },
+          bank: formData.bank
+        };
+        sub$ = this.employeeService.saveBankDetails(bankDetailsRequest);
         break;
       case 'Documents':
         // Handle File Upload separately generally
         const docData = new FormData();
         // append files...
-        sub$ = this.employeeService.saveDocuments(empId, docData);
+        sub$ = this.employeeService.saveDocuments(docData);
         break;
       case 'Status & Exit':
-        sub$ = this.employeeService.saveStatus(empId, formData.statusAndExit);
+
+         const statusAndExitRequest: any = {
+          employeeId: empId,
+          status: formData.statusAndExit.isActive? 'ACTIVE' : 'INACTIVE',
+        };
+        sub$ = this.employeeService.saveStatus(statusAndExitRequest);
         break;
     }
 
     if (sub$) {
       sub$.subscribe({
-        next: () => alert(`${sectionName} saved successfully!`),
-        error: (err: any) => alert(`Failed to save ${sectionName}`)
+        next: (response: HttpResponse<any>) => {
+          console.log('API response:', response);
+
+          const apiMessage = response.body?.message;
+
+          if (response.status === 200) {
+            alert(apiMessage || `${sectionName} saved successfully!`);
+          } else {
+            alert(apiMessage || `Failed to save ${sectionName} (Status: ${response.status})`);
+          }
+        },
+        error: (err: any) => {
+          const apiMessage = err?.error?.message;
+          alert(apiMessage || `Failed to save ${sectionName}`);
+          console.error('API Error:', err);
+        }
       });
     }
   }
