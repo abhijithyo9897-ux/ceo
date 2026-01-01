@@ -1,3 +1,8 @@
+export interface TimeLog {
+    checkIn: string; // HH:mm
+    checkOut: string; // HH:mm
+}
+
 export interface AttendanceRecord {
     id?: string;
     employeeId: string;
@@ -5,11 +10,22 @@ export interface AttendanceRecord {
     designation: string;
     avatarUrl?: string;
     status: 'Present' | 'Late' | 'Absent' | 'Half Day' | 'On Leave';
-    checkInTime?: string; // HH:mm
-    checkOutTime?: string; // HH:mm
+
+    // Legacy support or primary session
+    checkInTime?: string;
+    checkOutTime?: string;
+
+    // New: Multiple sessions for breaks
+    logs: TimeLog[];
+
     shift: string;
     notes?: string;
-    isSynced?: boolean; // UI state for unsaved changes
+
+    // Calculated
+    totalWorkingHours: number; // in hours (e.g. 8.5)
+    overTimeHours: number; // in hours
+
+    isSynced?: boolean;
 }
 
 export interface AttendanceFilter {

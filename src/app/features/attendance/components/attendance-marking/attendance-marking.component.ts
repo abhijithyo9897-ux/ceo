@@ -69,6 +69,18 @@ export class AttendanceMarkingComponent {
     initForm(data: AttendanceRecord[]) {
         this.rows.clear();
         data.forEach(emp => {
+            // Ensure logs exist (migration from simple verify)
+            let logs = emp.logs || [];
+            if (logs.length === 0 && emp.checkInTime) {
+                logs = [{ checkIn: emp.checkInTime, checkOut: emp.checkOutTime || '' }];
+            }
+            if (logs.length === 0) {
+                // Default empty log
+                logs = [{ checkIn: '', checkOut: '' }];
+            }
+
+            const logsArray = this.fb.array(logs.map(log => this.createLogGroup(log)));
+
             const group = this.fb.group({
                 id: [emp.id],
                 employeeId: [emp.employeeId],
@@ -76,22 +88,93 @@ export class AttendanceMarkingComponent {
                 designation: [emp.designation],
                 avatarUrl: [emp.avatarUrl],
                 status: [emp.status],
-                checkInTime: [emp.checkInTime],
-                checkOutTime: [emp.checkOutTime],
+                logs: logsArray,
                 shift: [emp.shift],
                 notes: [emp.notes],
-                isDirty: [false] // tracking changes
+                totalWorkingHours: [emp.totalWorkingHours || 0],
+                overTimeHours: [emp.overTimeHours || 0],
+                isDirty: [false]
             });
 
-            // Watch for changes to mark as dirty
-            group.valueChanges.subscribe(() => {
-                if (!group.get('isDirty')?.value) {
-                    group.patchValue({ isDirty: true }, { emitEvent: false });
-                }
+            // Recalculate on changes
+            logsArray.valueChanges.subscribe(() => {
+                this.calculateHours(group);
+                group.patchValue({ isDirty: true }, { emitEvent: false });
+            });
+
+            group.get('shift')?.valueChanges.subscribe(() => {
+                this.calculateHours(group);
+                group.patchValue({ isDirty: true }, { emitEvent: false });
             });
 
             this.rows.push(group);
         });
+    }
+
+    createLogGroup(log: { checkIn: string, checkOut: string }): FormGroup {
+        return this.fb.group({
+            checkIn: [log.checkIn],
+            checkOut: [log.checkOut]
+        });
+    }
+
+    getLogsArray(row: any): FormArray {
+        return row.get('logs') as FormArray;
+    }
+
+    addBreak(row: any) {
+        const logs = this.getLogsArray(row);
+        logs.push(this.createLogGroup({ checkIn: '', checkOut: '' }));
+    }
+
+    removeBreak(row: any, index: number) {
+        const logs = this.getLogsArray(row);
+        logs.removeAt(index);
+        this.calculateHours(row); // Recalculate after removal
+    }
+
+    calculateHours(row: FormGroup) {
+        const logs = row.get('logs')?.value as any[];
+        const shiftVal = row.get('shift')?.value;
+
+        let totalMinutes = 0;
+
+        logs.forEach(log => {
+            if (log.checkIn && log.checkOut) {
+                const start = this.parseTime(log.checkIn);
+                const end = this.parseTime(log.checkOut);
+
+                // Handle overnight shift logic if needed, simple subtraction for now
+                let diff = end - start;
+                if (diff < 0) {
+                    // Assuming next day checkout if end < start
+                    diff += 24 * 60;
+                }
+
+                if (diff > 0) totalMinutes += diff;
+            }
+        });
+
+        const totalHours = parseFloat((totalMinutes / 60).toFixed(2));
+
+        // Overtime Logic
+        // Determine expected hours based on shift. 
+        // Morning (9-5) = 8h. Evening (1-9) = 8h. Night (9-5) = 8h.
+        const expectedHours = 8;
+
+        const ot = Math.max(0, totalHours - expectedHours);
+
+        row.patchValue({
+            totalWorkingHours: totalHours,
+            overTimeHours: parseFloat(ot.toFixed(2))
+        }, { emitEvent: false });
+    }
+
+    parseTime(timeStr: string): number {
+        // HH:mm -> minutes from midnight
+        if (!timeStr) return 0;
+        const [h, m] = timeStr.split(':').map(Number);
+        return (h * 60) + m;
     }
 
     saveAll() {
