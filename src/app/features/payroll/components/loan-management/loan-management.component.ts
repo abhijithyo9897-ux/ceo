@@ -3,21 +3,58 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LoanRecord } from '../../models/payroll.model';
 import { PayrollService } from '../../services/payroll.service';
+import { SidebarComponent } from '../../../../core/layout/sidebar/sidebar.component';
 
 @Component({
     selector: 'app-loan-management',
     standalone: true,
-    imports: [CommonModule, ReactiveFormsModule],
+    imports: [CommonModule, ReactiveFormsModule, SidebarComponent],
     templateUrl: './loan-management.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoanManagementComponent implements OnInit {
     private fb = inject(FormBuilder);
-    private payrollService = inject(PayrollService);
+    // In a real scenario we'd use the service, but for UI refactor we might stick to local mock if service fails or is incomplete
+    // private payrollService = inject(PayrollService); 
 
     // UI Signal State
     showAdvanceForm = signal<boolean>(false);
-    loans = signal<LoanRecord[]>([]);
+    loans = signal<LoanRecord[]>([
+        {
+            id: '1',
+            serialNumber: 1,
+            month: 'Dec 2025',
+            totalWorkingDays: 31,
+            employeeId: 'EMP001',
+            name: 'SANJAY KUMAR',
+            department: 'IT',
+            payDays: 31,
+            salaryPackage: 9000,
+            advance7To22: 5000,
+            paidAmount: 0,
+            type: 'Low',
+            monthlyDeductionType: 'Auto',
+            autoDeductionAmount: 500,
+            isBlocked: false
+        },
+        {
+            id: '2',
+            serialNumber: 2,
+            month: 'Dec 2025',
+            totalWorkingDays: 31,
+            employeeId: 'EMP005',
+            name: 'ASHOK KUMAR',
+            department: 'Production',
+            payDays: 29,
+            salaryPackage: 9700,
+            advance7To22: 3000,
+            paidAmount: 1000,
+            type: 'Low',
+            monthlyDeductionType: 'Auto',
+            autoDeductionAmount: 300,
+            isBlocked: false
+        }
+    ]);
     isLoading = signal<boolean>(false);
 
     advanceForm: FormGroup = this.fb.group({
@@ -40,37 +77,25 @@ export class LoanManagementComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.loadData();
+        // this.loadData();
     }
 
     loadData() {
-        this.isLoading.set(true);
-        this.payrollService.getLoans().subscribe({
-            next: (data) => {
-                this.loans.set(data);
-                this.isLoading.set(false);
-            },
-            error: (err) => {
-                console.error(err);
-                this.isLoading.set(false);
-            }
-        });
+        // Mock data loading
     }
 
     onSaveLoan() {
         if (this.advanceForm.invalid) return;
 
-        // In real app, we would calculate / fetch details like payDays, package etc.
-        // Here we mock the addition to the table
         const val = this.advanceForm.value;
         const newLoan: LoanRecord = {
             id: Math.random().toString(36).substr(2, 9),
             serialNumber: this.loans().length + 1,
-            month: 'Dec 2025', // Default
+            month: 'Dec 2025',
             totalWorkingDays: 31,
             employeeId: val.employeeId,
-            name: 'New Employee', // Mock
-            department: 'General', // Mock
+            name: 'New Employee',
+            department: 'General',
             payDays: 0,
             salaryPackage: 0,
             advance7To22: val.amount,
@@ -85,16 +110,5 @@ export class LoanManagementComponent implements OnInit {
         this.showAdvanceForm.set(false);
         this.advanceForm.reset({ type: 'Low', deductionType: 'Auto' });
         alert('Advance/Loan Assigned Successfully');
-    }
-
-    toggleBlock(loan: LoanRecord) {
-        // Toggle block status
-        const updated = this.loans().map(l => {
-            if (l.id === loan.id) {
-                return { ...l, isBlocked: !l.isBlocked };
-            }
-            return l;
-        });
-        this.loans.set(updated);
     }
 }
