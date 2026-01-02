@@ -13,6 +13,11 @@ import { FormsModule } from '@angular/forms';
 export class DeductionRulesComponent {
 
     activeTab = signal<'Rules' | 'Allowances'>('Rules');
+    showForm = signal(false);
+
+    toggleForm() {
+        this.showForm.update(v => !v);
+    }
 
     rules = [
         { id: 1, name: 'Standard Provident Fund (PF)', type: 'Percentage', value: '12%', criteria: 'Basic Salary > 15000', isActive: true },

@@ -28,5 +28,13 @@ export const PAYROLL_ROUTES: Routes = [
     {
         path: 'deduction-rules',
         loadComponent: () => import('./components/deduction-rules/deduction-rules.component').then(m => m.DeductionRulesComponent)
+    },
+    {
+        path: 'tiers',
+        loadComponent: () => import('./components/tier-management/tier-management.component').then(m => m.TierManagementComponent)
+    },
+    {
+        path: 'import-data',
+        loadComponent: () => import('./components/data-import/data-import.component').then(m => m.DataImportComponent)
     }
 ];
