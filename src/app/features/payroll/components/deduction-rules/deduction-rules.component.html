@@ -1,9 +1,7 @@
-<div class="flex min-h-screen bg-slate-50 font-sans">
-    <!-- Left Sidebar -->
-    <app-sidebar></app-sidebar>
+<div class="min-h-screen bg-slate-50 font-sans">
 
     <!-- Main Content -->
-    <main class="flex-1 p-8">
+    <main class="p-8">
         <div class="max-w-6xl mx-auto">
 
             <div class="flex justify-between items-center mb-8">
@@ -11,14 +9,63 @@
                     <h1 class="text-2xl font-bold text-slate-800">Deduction Rules & Company Allowances</h1>
                     <p class="text-slate-500 mt-1">Configure automated calculations for payroll.</p>
                 </div>
-                <button class="btn bg-slate-800 hover:bg-slate-700 text-white border-none">
+                <button (click)="toggleForm()" class="btn bg-slate-800 hover:bg-slate-700 text-white border-none gap-2">
+                    @if(showForm()) {
+                    Close Form
+                    } @else {
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="w-5 h-5 mr-2">
+                        stroke="currentColor" class="w-5 h-5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                     </svg>
                     Add New {{activeTab() === 'Rules' ? 'Rule' : 'Allowance'}}
+                    }
                 </button>
             </div>
+
+            <!-- Add Form (Collapsible) -->
+            @if (showForm()) {
+            <div
+                class="card bg-white border border-slate-100 p-6 rounded-xl shadow-sm mb-8 animate-in fade-in slide-in-from-top-4 duration-300">
+                <h2 class="text-sm font-bold uppercase tracking-wide mb-6 text-slate-400">
+                    New {{activeTab() === 'Rules' ? 'Deduction Rule' : 'Company Allowance'}}
+                </h2>
+                <form class="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+
+                    <div class="form-control w-full">
+                        <label class="label pt-0 pb-2"><span
+                                class="label-text font-medium text-slate-500 text-sm">Name</span></label>
+                        <input type="text" class="input input-bordered w-full h-11 bg-white text-slate-700"
+                            placeholder="e.g. Health Insurance" />
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label class="label pt-0 pb-2"><span
+                                class="label-text font-medium text-slate-500 text-sm">Type</span></label>
+                        <select class="select select-bordered w-full h-11 bg-white text-slate-700 font-normal">
+                            <option>Fixed Amount</option>
+                            <option>Percentage of Basic</option>
+                            <option>Percentage of Gross</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label class="label pt-0 pb-2"><span
+                                class="label-text font-medium text-slate-500 text-sm">Value</span></label>
+                        <div class="relative">
+                            <input type="text" class="input input-bordered w-full h-11 bg-white text-slate-700"
+                                placeholder="0.00" />
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 justify-end md:col-start-4">
+                        <button type="button" (click)="showForm.set(false)"
+                            class="btn btn-ghost text-slate-500">Cancel</button>
+                        <button type="submit"
+                            class="btn bg-blue-600 hover:bg-blue-700 text-white border-none px-6">Save</button>
+                    </div>
+                </form>
+            </div>
+            }
 
             <!-- Tabs -->
             <div class="mb-6">

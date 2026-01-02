@@ -54,7 +54,8 @@ export class EmployeeProfileComponent implements OnInit {
         fullName: ['', Validators.required],
         gender: ['Male', Validators.required],
         dateOfBirth: ['', Validators.required],
-        age: [{ value: '', disabled: true }], // Auto-calc usually
+        age: ['', Validators.required],
+        salary: ['', Validators.required],
         contactNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
         email: ['', [Validators.required, Validators.email]],
         currentAddress: ['', Validators.required],

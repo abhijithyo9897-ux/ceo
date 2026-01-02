@@ -1,9 +1,7 @@
-<div class="flex min-h-screen bg-white font-sans">
-    <!-- Left Sidebar -->
-    <app-sidebar></app-sidebar>
+<div class="min-h-screen bg-white font-sans">
 
     <!-- Main Content -->
-    <main class="flex-1 p-8 bg-white">
+    <main class="p-8 bg-white">
         <div class="max-w-6xl mx-auto">
             <!-- Page Header -->
             <div class="flex justify-between items-start mb-10 border-b border-slate-100 pb-6">
@@ -27,33 +25,43 @@
                     <app-section-header title="Personal Details" subtitle="Basic information about the employee."
                         (save)="onSaveSection('Employee')">
 
-                        <!-- Tier Field (Projected into Header) -->
-                        <div header-actions class="flex items-center gap-2">
-                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">TIER</span>
-                            <select formControlName="tier"
-                                class="select select-bordered select-sm w-32 bg-white text-slate-700 border-slate-200">
-                                <option value="" disabled selected>Select</option>
-                                <option value="A">A</option>
-                                <option value="B">B</option>
-                                <option value="C">C</option>
-                            </select>
+                        <!-- Employee ID (Projected into Header) -->
+                        <div header-actions class="flex items-center gap-3">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">EMP ID</span>
+                            <div class="badge badge-lg badge-neutral text-white font-mono tracking-widest px-4 py-3">
+                                {{ empForm.get('employee.employeeId')?.value || '----' }}
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6" formGroupName="employee">
-                            <!-- Employee ID -->
+                            <!-- Tier Selection (Now in Grid) -->
                             <div class="form-control">
                                 <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Employee ID</span></label>
+                                        class="label-text font-medium text-slate-500 text-sm">Tier
+                                        Category</span></label>
+                                <select formControlName="tier"
+                                    class="select select-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md font-normal">
+                                    <option value="" disabled selected>Select Tier</option>
+                                    <option value="A">Tier A (Default)</option>
+                                    <option value="B">Tier B (7th Paid)</option>
+                                    <option value="C">Tier C (7th & 22nd)</option>
+                                    <option value="D">Tier D (OT + Advance)</option>
+                                    <option value="E">Tier E (Daily/Weekly)</option>
+                                </select>
+                            </div>
+
+                            <!-- Salary (New Field) -->
+                            <div class="form-control">
+                                <label class="label pt-0 pb-2"><span
+                                        class="label-text font-medium text-slate-500 text-sm">Salary
+                                        Amount</span></label>
                                 <div class="relative">
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-                                        </svg>
+                                        <span class="text-slate-400 font-semibold">₹</span>
                                     </div>
-                                    <input type="text" formControlName="employeeId"
-                                        class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-slate-50 border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md cursor-not-allowed" />
+                                    <input type="number" formControlName="salary" formGroupName="employee"
+                                        class="input input-bordered w-full pl-8 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md"
+                                        placeholder="0.00" />
                                 </div>
                             </div>
 
@@ -101,8 +109,8 @@
                             <div class="form-control">
                                 <label class="label pt-0 pb-2"><span
                                         class="label-text font-medium text-slate-500 text-sm">Age</span></label>
-                                <input type="text" formControlName="age"
-                                    class="input input-bordered w-full h-11 text-slate-700 bg-slate-50 border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
+                                <input type="number" formControlName="age"
+                                    class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                             </div>
 
                             <!-- Contact Number -->
