@@ -66,6 +66,13 @@ import { RouterModule } from '@angular/router';
                Daily Marking
             </a>
 
+            <a routerLink="/attendance/history" (click)="toggle()" routerLinkActive="bg-slate-100 text-slate-900" class="flex items-center gap-3 px-3 py-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-all group">
+               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 opacity-70">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+               </svg>
+               Attendance History
+            </a>
+
             <a routerLink="/dashboard" (click)="toggle()" routerLinkActive="bg-slate-100 text-slate-900" class="flex items-center gap-3 px-3 py-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-all group">
               Dashboard
             </a>

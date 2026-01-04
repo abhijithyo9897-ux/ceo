@@ -181,7 +181,9 @@ export class AttendanceMarkingComponent {
         }
 
         const formValue = this.attendanceForm.getRawValue();
-        const changedRows = formValue.rows.filter((r: any) => r.isDirty);
+        const changedRows = formValue.rows
+            .filter((r: any) => r.isDirty)
+            .map((r: any) => ({ ...r, date: this.currentDate() }));
 
         if (changedRows.length === 0) {
             alert('No changes to save.');

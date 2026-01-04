@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Repository
-public interface AttendanceRecordRepository extends JpaRepository<AttendanceRecord, Long> {
-    List<AttendanceRecord> findByDate(LocalDate date);
-    List<AttendanceRecord> findByEmployeeId(String employeeId);
+public interface AttendanceRepository extends JpaRepository<AttendanceRecord, Long> {
+    List<AttendanceRecord> findByDateAndShift(LocalDate date, String shift);
+    List<AttendanceRecord> findByDateBetween(LocalDate startDate, LocalDate endDate);
 }

@@ -178,18 +178,18 @@
                                 </button>
                             </div>
 
-                            <div formArrayName="logs" class="space-y-2">
+                            <div formArrayName="logs" class="space-y-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
                                 @for (log of getLogsArray(row).controls; track j; let j = $index) {
                                 <div [formGroupName]="j" class="flex gap-2 items-center flex-wrap">
                                     <div class="flex items-center gap-2">
-                                        <span class="text-[10px] text-gray-400 w-8">IN</span>
+                                        <span class="text-xs font-bold text-gray-500 w-8">IN</span>
                                         <input type="time" formControlName="checkIn"
-                                            class="input input-bordered input-xs bg-white" />
+                                            class="input input-bordered input-sm bg-white font-medium text-base w-32 focus:ring-2 focus:ring-blue-500" />
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <span class="text-[10px] text-gray-400 w-8">OUT</span>
+                                        <span class="text-xs font-bold text-gray-500 w-8">OUT</span>
                                         <input type="time" formControlName="checkOut"
-                                            class="input input-bordered input-xs bg-white" />
+                                            class="input input-bordered input-sm bg-white font-medium text-base w-32 focus:ring-2 focus:ring-blue-500" />
                                     </div>
 
                                     @if (getLogsArray(row).controls.length > 1) {

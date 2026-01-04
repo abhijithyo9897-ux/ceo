@@ -10,5 +10,9 @@ export const ATTENDANCE_ROUTES: Routes = [
     {
         path: 'daily-marking',
         component: AttendanceMarkingComponent
+    },
+    {
+        path: 'history',
+        loadComponent: () => import('./components/attendance-history/attendance-history.component').then(m => m.AttendanceHistoryComponent)
     }
 ];

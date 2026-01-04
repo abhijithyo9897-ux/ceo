@@ -23,13 +23,21 @@ public class AttendanceController {
     @GetMapping("/daily")
     public ResponseEntity<List<AttendanceRecord>> getDailyAttendance(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
-            @RequestParam(required = false) String shift,
+            @RequestParam(required = false, defaultValue = "Morning") String shift,
             @RequestParam(required = false) String search) {
-        return ResponseEntity.ok(attendanceService.getDailyAttendance(date, shift, search));
+        return ResponseEntity.ok(attendanceService.getAttendance(date, shift, search));
     }
 
     @PostMapping("/save-daily")
     public ResponseEntity<List<AttendanceRecord>> saveDailyAttendance(@RequestBody List<AttendanceRecord> records) {
-        return ResponseEntity.ok(attendanceService.saveDailyAttendance(records));
+        return ResponseEntity.ok(attendanceService.saveAttendance(records));
+    }
+
+    @GetMapping("/history")
+    public ResponseEntity<List<AttendanceRecord>> getAttendanceHistory(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+            @RequestParam(required = false) String search) {
+        return ResponseEntity.ok(attendanceService.getAttendanceHistory(startDate, endDate, search));
     }
 }

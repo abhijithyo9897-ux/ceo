@@ -6,7 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 @Component({
     selector: 'app-payslip-details',
     standalone: true,
-    imports: [CommonModule, SidebarComponent],
+    imports: [CommonModule],
     templateUrl: './payslip-details.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush
 })

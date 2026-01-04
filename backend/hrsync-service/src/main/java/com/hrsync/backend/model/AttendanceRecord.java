@@ -68,4 +68,9 @@ public class AttendanceRecord {
 
     public boolean isLate() { return isLate; }
     public void setLate(boolean late) { isLate = late; }
+
+    @Transient
+    private java.util.List<java.util.Map<String, String>> logs;
+    public java.util.List<java.util.Map<String, String>> getLogs() { return logs; }
+    public void setLogs(java.util.List<java.util.Map<String, String>> logs) { this.logs = logs; }
 }

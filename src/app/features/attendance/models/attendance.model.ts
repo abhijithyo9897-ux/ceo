@@ -15,6 +15,11 @@ export interface AttendanceRecord {
     checkInTime?: string;
     checkOutTime?: string;
 
+    // Backend fields
+    date?: string;
+    inTime?: string;
+    outTime?: string;
+
     // New: Multiple sessions for breaks
     logs: TimeLog[];
 

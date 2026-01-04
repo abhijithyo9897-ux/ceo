@@ -24,4 +24,10 @@ export class AttendanceService {
     saveAttendance(records: AttendanceRecord[]): Observable<any> {
         return this.http.post(`${this.apiUrl}/save-daily`, records);
     }
+
+    getHistory(startDate: string, endDate: string, searchQuery?: string): Observable<AttendanceRecord[]> {
+        let params: any = { startDate, endDate };
+        if (searchQuery) params.search = searchQuery;
+        return this.http.get<AttendanceRecord[]>(`${this.apiUrl}/history`, { params });
+    }
 }

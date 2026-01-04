@@ -15,7 +15,7 @@ interface TierRule {
 @Component({
   selector: 'app-tier-management',
   standalone: true,
-  imports: [CommonModule, FormsModule, SectionHeaderComponent],
+  imports: [CommonModule, FormsModule],
   templateUrl: './tier-management.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
