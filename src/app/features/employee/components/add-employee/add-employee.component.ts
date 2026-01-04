@@ -95,6 +95,16 @@ export class AddEmployeeComponent {
         } else {
             // Mark all as touched to show errors
             this.employeeForm.markAllAsTouched();
+
+            // Debug: Find invalid fields
+            const invalidControls = [];
+            const controls = this.employeeForm.controls;
+            for (const name in controls) {
+                if (controls[name].invalid) {
+                    invalidControls.push(name);
+                }
+            }
+            alert('Form is invalid. Please check the following fields: ' + invalidControls.join(', '));
         }
     }
 }

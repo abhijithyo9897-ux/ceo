@@ -1,5 +1,9 @@
 package com.hrsync.backend.config;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +18,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.security.Key;
 import java.util.Collections;
 
 @Component
@@ -39,24 +44,38 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         jwt = authHeader.substring(7);
 
-        // TODO: Validate JWT Signature using jwtSecret (Supabase Secret)
-        // For now, we are assuming if a Bearer token exists, it's valid for this skeleton.
-        // In production, use a library like jjwt or nimbus-jose-jwt to verify.
-        
-        // Simulating successful authentication
-        if (SecurityContextHolder.getContext().getAuthentication() == null) {
-            // Create a dummy user based on token (in real app, extract claims)
-            UserDetails userDetails = new User("supabase_user", "", Collections.emptyList());
-            
-            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                    userDetails,
-                    null,
-                    userDetails.getAuthorities()
-            );
-            
-            SecurityContextHolder.getContext().setAuthentication(authToken);
+        try {
+            // Validate JWT and extract claims
+            Claims claims = Jwts.parserBuilder()
+                    .setSigningKey(getSignInKey())
+                    .build()
+                    .parseClaimsJws(jwt)
+                    .getBody();
+
+            String userId = claims.getSubject(); // Assuming 'sub' holds the user ID
+
+            if (userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                // Create UserDetails with userId as username
+                UserDetails userDetails = new User(userId, "", Collections.emptyList());
+
+                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                        userDetails,
+                        null,
+                        userDetails.getAuthorities()
+                );
+
+                SecurityContextHolder.getContext().setAuthentication(authToken);
+            }
+        } catch (Exception e) {
+            // Log parsing error or simply ignore invalid tokens (request will fail 403 later if protected)
+            logger.error("Cannot set user authentication: {}", e);
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private Key getSignInKey() {
+        byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 }
