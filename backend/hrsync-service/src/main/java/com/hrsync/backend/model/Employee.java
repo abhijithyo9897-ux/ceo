@@ -46,6 +46,29 @@ public class Employee {
     private String branchName;
     private String panNumber;
 
+    // --- New Fields (from Design) ---
+    private String bloodGroup;
+    private String maritalStatus;
+    private String referencedBy;
+    private String referenceContact;
+
+    private String probationPeriod;
+    private LocalDate confirmationDate;
+    private String reportingManager;
+    private String qualification;
+    private Double experienceYears;
+    private String previousCompany;
+
+    private String aadharNumber;
+    private String pfNumber;
+    private String esiNumber;
+
+    private String photoUrl;
+    private String resumeUrl;
+
+    private LocalDate exitDate;
+    private String exitReason;
+
     // --- Relationships ---
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<EmergencyContact> emergencyContacts = new ArrayList<>();
@@ -165,4 +188,56 @@ public class Employee {
 
     public List<EmployeeDocument> getDocuments() { return documents; }
     public void setDocuments(List<EmployeeDocument> documents) { this.documents = documents; }
+
+    // --- Getters and Setters for New Fields ---
+    public String getBloodGroup() { return bloodGroup; }
+    public void setBloodGroup(String bloodGroup) { this.bloodGroup = bloodGroup; }
+
+    public String getMaritalStatus() { return maritalStatus; }
+    public void setMaritalStatus(String maritalStatus) { this.maritalStatus = maritalStatus; }
+
+    public String getReferencedBy() { return referencedBy; }
+    public void setReferencedBy(String referencedBy) { this.referencedBy = referencedBy; }
+
+    public String getReferenceContact() { return referenceContact; }
+    public void setReferenceContact(String referenceContact) { this.referenceContact = referenceContact; }
+
+    public String getProbationPeriod() { return probationPeriod; }
+    public void setProbationPeriod(String probationPeriod) { this.probationPeriod = probationPeriod; }
+
+    public LocalDate getConfirmationDate() { return confirmationDate; }
+    public void setConfirmationDate(LocalDate confirmationDate) { this.confirmationDate = confirmationDate; }
+
+    public String getReportingManager() { return reportingManager; }
+    public void setReportingManager(String reportingManager) { this.reportingManager = reportingManager; }
+
+    public String getQualification() { return qualification; }
+    public void setQualification(String qualification) { this.qualification = qualification; }
+
+    public Double getExperienceYears() { return experienceYears; }
+    public void setExperienceYears(Double experienceYears) { this.experienceYears = experienceYears; }
+
+    public String getPreviousCompany() { return previousCompany; }
+    public void setPreviousCompany(String previousCompany) { this.previousCompany = previousCompany; }
+
+    public String getAadharNumber() { return aadharNumber; }
+    public void setAadharNumber(String aadharNumber) { this.aadharNumber = aadharNumber; }
+
+    public String getPfNumber() { return pfNumber; }
+    public void setPfNumber(String pfNumber) { this.pfNumber = pfNumber; }
+
+    public String getEsiNumber() { return esiNumber; }
+    public void setEsiNumber(String esiNumber) { this.esiNumber = esiNumber; }
+
+    public String getPhotoUrl() { return photoUrl; }
+    public void setPhotoUrl(String photoUrl) { this.photoUrl = photoUrl; }
+
+    public String getResumeUrl() { return resumeUrl; }
+    public void setResumeUrl(String resumeUrl) { this.resumeUrl = resumeUrl; }
+
+    public LocalDate getExitDate() { return exitDate; }
+    public void setExitDate(LocalDate exitDate) { this.exitDate = exitDate; }
+
+    public String getExitReason() { return exitReason; }
+    public void setExitReason(String exitReason) { this.exitReason = exitReason; }
 }

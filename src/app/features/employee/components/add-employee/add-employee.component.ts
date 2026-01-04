@@ -28,6 +28,10 @@ export class AddEmployeeComponent {
         dateOfBirth: ['', Validators.required],
         currentAddress: [''],
         permanentAddress: [''],
+        bloodGroup: [''],
+        maritalStatus: ['Single'],
+        referencedBy: [''],
+        referenceContact: [''],
 
         // Employment
         department: ['', Validators.required],
@@ -37,12 +41,28 @@ export class AddEmployeeComponent {
         employmentType: ['Full-Time'],
         workShift: ['General'],
         salary: [0, [Validators.required, Validators.min(0)]],
+        probationPeriod: ['3 Months'],
+        confirmationDate: [''],
+        reportingManager: [''],
+        qualification: [''],
+        experienceYears: [0],
+        previousCompany: [''],
 
-        // Bank
+        // Documents / Status
+        photoUrl: [''],
+        resumeUrl: [''],
+        isActive: [true],
+        exitDate: [''],
+        exitReason: [''],
+
+        // Bank & Statutory
         bankName: [''],
         accountNumber: [''],
         ifscCode: [''],
-        panNumber: ['']
+        panNumber: [''],
+        aadharNumber: [''],
+        pfNumber: [''],
+        esiNumber: ['']
     });
 
     setTab(tab: string) {

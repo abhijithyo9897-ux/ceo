@@ -1,80 +1,162 @@
-<div class="p-6 max-w-4xl mx-auto">
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-3xl font-bold">New Employee Registration</h1>
-        <a routerLink="/employee" class="btn btn-outline">Cancel</a>
+<div class="p-6 max-w-7xl mx-auto bg-base-100 min-h-screen">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8 border-b pb-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Employee Registration</h1>
+            <p class="text-gray-500 text-sm">Manage new employee records efficiently.</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="avatar placeholder">
+                <div class="bg-neutral text-neutral-content rounded-full w-10">
+                    <span class="text-xs">Profil</span>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-
-            <!-- Tabs -->
-            <div class="tabs tabs-boxed mb-6 bg-base-200">
-                <a class="tab" [class.tab-active]="activeTab() === 'personal'" (click)="setTab('personal')">1.
-                    Personal</a>
-                <a class="tab" [class.tab-active]="activeTab() === 'employment'" (click)="setTab('employment')">2.
-                    Employment</a>
-                <a class="tab" [class.tab-active]="activeTab() === 'bank'" (click)="setTab('bank')">3. Bank Details</a>
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Main Form Area -->
+        <div class="lg:col-span-3">
+            <div class="flex justify-between items-center mb-4">
+                <div class="badge badge-neutral">EMP ID ----</div>
+                <button (click)="onSubmit()" class="btn btn-primary btn-sm px-6">Save</button>
             </div>
 
-            <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+            <!-- Tabs -->
+            <div role="tablist" class="tabs tabs-lifted mb-6">
+                <a role="tab" class="tab" [class.tab-active]="activeTab() === 'personal'"
+                    (click)="setTab('personal')">Personal Details</a>
+                <a role="tab" class="tab" [class.tab-active]="activeTab() === 'employment'"
+                    (click)="setTab('employment')">Employment Details</a>
+                <a role="tab" class="tab" [class.tab-active]="activeTab() === 'bank'" (click)="setTab('bank')">Bank &
+                    Statutory</a>
+            </div>
 
-                <!-- Personal Details Tab -->
-                <div *ngIf="activeTab() === 'personal'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()"
+                class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+
+                <!-- Personal Tab -->
+                <div *ngIf="activeTab() === 'personal'" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Row 1 -->
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Full Name *</span></label>
-                        <input type="text" formControlName="fullName" class="input input-bordered"
-                            placeholder="John Doe" />
-                        <span *ngIf="employeeForm.get('fullName')?.touched && employeeForm.get('fullName')?.invalid"
-                            class="text-error text-xs mt-1">Required</span>
+                        <label class="label"><span class="label-text font-semibold">Tier Category</span></label>
+                        <select formControlName="tier" class="select select-bordered w-full bg-gray-50">
+                            <option value="T1">Tier 1</option>
+                            <option value="T2">Tier 2</option>
+                            <option value="T3">Tier 3</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Salary Amount</span></label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-500">₹</span>
+                            <input type="number" formControlName="salary"
+                                class="input input-bordered w-full pl-8 bg-gray-50" placeholder="0.00" />
+                        </div>
                     </div>
 
+                    <!-- Row 2 -->
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Email *</span></label>
-                        <input type="email" formControlName="email" class="input input-bordered"
-                            placeholder="john@company.com" />
+                        <label class="label"><span class="label-text font-semibold">Full Name</span></label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-400"><i class="fas fa-user"></i></span>
+                            <input type="text" formControlName="fullName"
+                                class="input input-bordered w-full pl-10 bg-gray-50" />
+                        </div>
                     </div>
-
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Contact Number *</span></label>
-                        <input type="text" formControlName="contactNumber" class="input input-bordered"
-                            placeholder="+1 234..." />
-                    </div>
-
-                    <div class="form-control">
-                        <label class="label"><span class="label-text">Date of Birth *</span></label>
-                        <input type="date" formControlName="dateOfBirth" class="input input-bordered" />
-                    </div>
-
-                    <div class="form-control">
-                        <label class="label"><span class="label-text">Gender</span></label>
-                        <select formControlName="gender" class="select select-bordered">
+                        <label class="label"><span class="label-text font-semibold">Gender</span></label>
+                        <select formControlName="gender" class="select select-bordered w-full bg-gray-50">
                             <option>Male</option>
                             <option>Female</option>
                             <option>Other</option>
                         </select>
                     </div>
 
+                    <!-- Row 3 -->
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Tier Selection</span></label>
-                        <select formControlName="tier" class="select select-bordered">
-                            <option value="T1">Tier 1 (Executive)</option>
-                            <option value="T2">Tier 2 (Manager)</option>
-                            <option value="T3">Tier 3 (Staff)</option>
+                        <label class="label"><span class="label-text font-semibold">Date of Birth</span></label>
+                        <input type="date" formControlName="dateOfBirth"
+                            class="input input-bordered w-full bg-gray-50" />
+                        <label class="label"><span class="label-text-alt text-gray-400">Format:
+                                YYYY-MM-DD</span></label>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Age</span></label>
+                        <input type="text" readonly [value]="employeeForm.get('age')?.value || ''"
+                            class="input input-bordered w-full bg-gray-100" placeholder="Auto Calculated" />
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Contact Number</span></label>
+                        <input type="text" formControlName="contactNumber"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Email</span></label>
+                        <input type="email" formControlName="email" class="input input-bordered w-full bg-gray-50" />
+                    </div>
+
+                    <!-- Row 5 (Addresses) -->
+                    <div class="form-control md:col-span-2">
+                        <label class="label"><span class="label-text font-semibold">Current Address</span></label>
+                        <textarea formControlName="currentAddress"
+                            class="textarea textarea-bordered h-20 bg-gray-50"></textarea>
+                    </div>
+                    <div class="form-control md:col-span-2">
+                        <label class="label"><span class="label-text font-semibold">Permanent Address</span></label>
+                        <textarea formControlName="permanentAddress"
+                            class="textarea textarea-bordered h-20 bg-gray-50"></textarea>
+                    </div>
+
+                    <!-- Row 6 -->
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Blood Group</span></label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-red-400">♥</span>
+                            <input type="text" formControlName="bloodGroup"
+                                class="input input-bordered w-full pl-10 bg-gray-50" />
+                        </div>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Marital Status</span></label>
+                        <select formControlName="maritalStatus" class="select select-bordered w-full bg-gray-50">
+                            <option>Single</option>
+                            <option>Married</option>
+                            <option>Divorced</option>
                         </select>
                     </div>
 
-                    <div class="form-control md:col-span-2">
-                        <label class="label"><span class="label-text">Current Address</span></label>
-                        <textarea formControlName="currentAddress" class="textarea textarea-bordered h-24"></textarea>
+                    <!-- Row 7 -->
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Referenced By</span></label>
+                        <input type="text" formControlName="referencedBy"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Number</span></label>
+                        <input type="text" formControlName="referenceContact"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+
+                    <!-- Footer Buttons -->
+                    <div class="md:col-span-2 flex justify-end mt-4">
+                        <button type="button" class="btn btn-primary px-8" (click)="setTab('employment')">Next</button>
                     </div>
                 </div>
 
-                <!-- Employment Details Tab -->
-                <div *ngIf="activeTab() === 'employment'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Employment Tab -->
+                <div *ngIf="activeTab() === 'employment'" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Row 1 -->
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Department *</span></label>
-                        <select formControlName="department" class="select select-bordered">
-                            <option value="">Select...</option>
+                        <label class="label"><span class="label-text font-semibold">Date of Joining</span></label>
+                        <input type="date" formControlName="dateOfJoining"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Department</span></label>
+                        <select formControlName="department" class="select select-bordered w-full bg-gray-50">
                             <option>Engineering</option>
                             <option>HR</option>
                             <option>Sales</option>
@@ -82,67 +164,157 @@
                         </select>
                     </div>
 
+                    <!-- Row 2 -->
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Designation *</span></label>
-                        <input type="text" formControlName="designation" class="input input-bordered" />
+                        <label class="label"><span class="label-text font-semibold">Designation</span></label>
+                        <input type="text" formControlName="designation"
+                            class="input input-bordered w-full bg-gray-50" />
                     </div>
-
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Date of Joining *</span></label>
-                        <input type="date" formControlName="dateOfJoining" class="input input-bordered" />
-                    </div>
-
-                    <div class="form-control">
-                        <label class="label"><span class="label-text">Base Salary *</span></label>
-                        <input type="number" formControlName="salary" class="input input-bordered" />
-                    </div>
-
-                    <div class="form-control">
-                        <label class="label"><span class="label-text">Work Location</span></label>
-                        <select formControlName="workLocation" class="select select-bordered">
-                            <option>Office</option>
-                            <option>Remote</option>
-                            <option>Hybrid</option>
+                        <label class="label"><span class="label-text font-semibold">Employment Type</span></label>
+                        <select formControlName="employmentType" class="select select-bordered w-full bg-gray-50">
+                            <option>Full-Time</option>
+                            <option>Contract</option>
+                            <option>Intern</option>
                         </select>
                     </div>
+
+                    <!-- Row 3 -->
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Probation Period</span></label>
+                        <select formControlName="probationPeriod" class="select select-bordered w-full bg-gray-50">
+                            <option>3 Months</option>
+                            <option>6 Months</option>
+                            <option>None</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Confirmation Date</span></label>
+                        <input type="date" formControlName="confirmationDate"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Reporting Manager</span></label>
+                        <input type="text" formControlName="reportingManager"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Qualification</span></label>
+                        <input type="text" formControlName="qualification"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+
+                    <!-- Row 5 -->
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Experience (Years)</span></label>
+                        <input type="number" formControlName="experienceYears"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Previous Company</span></label>
+                        <input type="text" formControlName="previousCompany"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+
+                    <!-- File Uploads (Mock UI) -->
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Photo Upload</span></label>
+                        <div class="flex gap-2">
+                            <button type="button" class="btn btn-neutral btn-sm">CHOOSE FILE</button>
+                            <span class="text-xs text-gray-400 self-center">No file chosen</span>
+                        </div>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Resume Upload</span></label>
+                        <div class="flex gap-2">
+                            <button type="button" class="btn btn-neutral btn-sm">CHOOSE FILE</button>
+                            <span class="text-xs text-gray-400 self-center">No file chosen</span>
+                        </div>
+                    </div>
+
+                    <!-- Footer Buttons -->
+                    <div class="md:col-span-2 flex justify-between mt-4">
+                        <button type="button" class="btn btn-ghost" (click)="setTab('personal')">Back</button>
+                        <button type="button" class="btn btn-primary px-8" (click)="setTab('bank')">Next</button>
+                    </div>
                 </div>
 
-                <!-- Bank Details Tab -->
-                <div *ngIf="activeTab() === 'bank'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Bank & Statutory Tab -->
+                <div *ngIf="activeTab() === 'bank'" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Bank Name</span></label>
-                        <input type="text" formControlName="bankName" class="input input-bordered" />
+                        <label class="label"><span class="label-text font-semibold">Aadhar Number</span></label>
+                        <input type="text" formControlName="aadharNumber"
+                            class="input input-bordered w-full bg-gray-50" />
                     </div>
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Account Number</span></label>
-                        <input type="text" formControlName="accountNumber" class="input input-bordered" />
+                        <label class="label"><span class="label-text font-semibold">PAN Number</span></label>
+                        <input type="text" formControlName="panNumber" class="input input-bordered w-full bg-gray-50" />
                     </div>
-                    <div class="form-control">
-                        <label class="label"><span class="label-text">IFSC Code</span></label>
-                        <input type="text" formControlName="ifscCode" class="input input-bordered" />
-                    </div>
-                    <div class="form-control">
-                        <label class="label"><span class="label-text">PAN Number</span></label>
-                        <input type="text" formControlName="panNumber" class="input input-bordered" />
-                    </div>
-                </div>
 
-                <!-- Action Buttons -->
-                <div class="card-actions justify-end mt-8 pt-4 border-t border-base-200">
-                    <button type="button" class="btn" *ngIf="activeTab() !== 'personal'"
-                        (click)="activeTab() === 'bank' ? setTab('employment') : setTab('personal')">Back</button>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Bank Account No.</span></label>
+                        <input type="text" formControlName="accountNumber"
+                            class="input input-bordered w-full bg-gray-50" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">IFSC Code</span></label>
+                        <input type="text" formControlName="ifscCode" class="input input-bordered w-full bg-gray-50" />
+                    </div>
 
-                    <button type="button" class="btn btn-primary" *ngIf="activeTab() !== 'bank'"
-                        (click)="activeTab() === 'personal' ? setTab('employment') : setTab('bank')">Next</button>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">PF Number</span></label>
+                        <input type="text" formControlName="pfNumber" class="input input-bordered w-full bg-gray-50" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">ESI Number</span></label>
+                        <input type="text" formControlName="esiNumber" class="input input-bordered w-full bg-gray-50" />
+                    </div>
 
-                    <button type="submit" class="btn btn-success text-white" *ngIf="activeTab() === 'bank'"
-                        [disabled]="isLoading()">
-                        <span *ngIf="isLoading()" class="loading loading-spinner"></span>
-                        Save Employee
-                    </button>
+                    <!-- Footer Buttons -->
+                    <div class="md:col-span-2 flex justify-between mt-8 pt-4 border-t">
+                        <button type="button" class="btn btn-ghost" (click)="setTab('employment')">Back</button>
+                        <button type="submit" class="btn btn-success text-white px-8" [disabled]="isLoading()">
+                            <span *ngIf="isLoading()" class="loading loading-spinner"></span>
+                            Save
+                        </button>
+                    </div>
                 </div>
 
             </form>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="lg:col-span-1">
+            <div class="card bg-base-100 shadow-sm border border-gray-100">
+                <div class="card-body p-4">
+                    <h2 class="card-title text-lg mb-4">Recent Activity</h2>
+                    <ul class="steps steps-vertical text-xs">
+                        <li class="step step-primary" data-content="●">
+                            <div class="text-left ml-2">
+                                <span class="font-bold">Just now</span><br>
+                                New employee form opened.
+                            </div>
+                        </li>
+                        <li class="step header-step" data-content="">
+                            <div class="text-left ml-2 text-gray-400">
+                                <span class="font-bold">5 minutes ago</span><br>
+                                System check complete.
+                            </div>
+                        </li>
+                        <li class="step header-step" data-content="">
+                            <div class="text-left ml-2 text-gray-400">
+                                <span class="font-bold">1 hour ago</span><br>
+                                Admin logged in.
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-4 text-center">
+                        <a href="#" class="link link-primary text-xs">View All Activity</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
