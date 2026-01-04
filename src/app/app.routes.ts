@@ -2,7 +2,11 @@ import { Routes } from '@angular/router';
 
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'employee', pathMatch: 'full' },
+    { path: '', redirectTo: 'login', pathMatch: 'full' },
+    {
+        path: 'login',
+        loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent)
+    },
     {
         path: 'employee',
         loadChildren: () => import('./features/employee/employee.routes').then(m => m.EMPLOYEE_ROUTES)

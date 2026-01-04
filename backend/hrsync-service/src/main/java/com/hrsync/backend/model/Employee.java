@@ -5,6 +5,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
 
 @Entity
 @Table(name = "employees")
@@ -15,6 +17,7 @@ public class Employee {
     private String employeeId; // Custom ID like EMP001
 
     private String tier;
+    private String createdBy; // Track who added this employee
 
     // --- Personal Details ---
     private String fullName;
@@ -42,6 +45,13 @@ public class Employee {
     private String ifscCode;
     private String branchName;
     private String panNumber;
+
+    // --- Relationships ---
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<EmergencyContact> emergencyContacts = new ArrayList<>();
+
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<EmployeeDocument> documents = new ArrayList<>();
 
     // --- Status ---
     private boolean isActive = true;
@@ -80,6 +90,9 @@ public class Employee {
 
     public String getTier() { return tier; }
     public void setTier(String tier) { this.tier = tier; }
+
+    public String getCreatedBy() { return createdBy; }
+    public void setCreatedBy(String createdBy) { this.createdBy = createdBy; }
 
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
@@ -146,4 +159,10 @@ public class Employee {
 
     public boolean isActive() { return isActive; }
     public void setActive(boolean active) { isActive = active; }
+
+    public List<EmergencyContact> getEmergencyContacts() { return emergencyContacts; }
+    public void setEmergencyContacts(List<EmergencyContact> emergencyContacts) { this.emergencyContacts = emergencyContacts; }
+
+    public List<EmployeeDocument> getDocuments() { return documents; }
+    public void setDocuments(List<EmployeeDocument> documents) { this.documents = documents; }
 }

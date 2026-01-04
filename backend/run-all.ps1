@@ -1,10 +1,26 @@
 $services = @(
-    @{ Path = "service-registry"; Name = "Service Registry" },
-    @{ Path = "configuration-server"; Name = "Config Server" },
-    @{ Path = "api-gateway"; Name = "API Gateway" },
-    @{ Path = "auth-service"; Name = "Auth Service" },
-    @{ Path = "hrsync-service"; Name = "HR Sync Service" }
+    @{ Path = "service-registry"; Name = "Service Registry"; Port = 8761 },
+    @{ Path = "configuration-server"; Name = "Config Server"; Port = 8888 },
+    @{ Path = "api-gateway"; Name = "API Gateway"; Port = 8080 },
+    @{ Path = "auth-service"; Name = "Auth Service"; Port = 8081 },
+    @{ Path = "hrsync-service"; Name = "HR Sync Service"; Port = 8082 }
 )
+
+function Stop-Port ($port) {
+    $process = Get-NetTCPConnection -LocalPort $port -ErrorAction SilentlyContinue
+    if ($process) {
+        Write-Host "Killing process on port $port..." -ForegroundColor Yellow
+        Stop-Process -Id $process.OwningProcess -Force -ErrorAction SilentlyContinue
+        Write-Host "Port $port cleared." -ForegroundColor Green
+    }
+}
+
+Write-Host "--- cleanup phase ---" -ForegroundColor Cyan
+foreach ($service in $services) {
+    Stop-Port $service.Port
+}
+Write-Host "All ports clear." -ForegroundColor Green
+Write-Host "---------------------" -ForegroundColor Cyan
 
 # Load .env variables
 $envFile = Join-Path $PSScriptRoot ".env"

@@ -1,6 +1,6 @@
 spring:
   application:
-    name: hrsync-backend
+    name: HRSYNC-BACKEND
   config:
     import: "optional:configserver:http://localhost:8888"
   

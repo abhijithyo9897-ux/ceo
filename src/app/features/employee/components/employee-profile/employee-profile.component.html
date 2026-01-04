@@ -33,7 +33,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6" formGroupName="employee">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                             <!-- Tier Selection (Now in Grid) -->
                             <div class="form-control">
                                 <label class="label pt-0 pb-2"><span
@@ -50,168 +50,178 @@
                                 </select>
                             </div>
 
-                            <!-- Salary (New Field) -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Salary
-                                        Amount</span></label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <span class="text-slate-400 font-semibold">₹</span>
+                            <ng-container formGroupName="employee">
+                                <!-- Salary (New Field) -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Salary
+                                            Amount</span></label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <span class="text-slate-400 font-semibold">₹</span>
+                                        </div>
+                                        <input type="number" formControlName="salary"
+                                            class="input input-bordered w-full pl-8 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md"
+                                            placeholder="0.00" />
                                     </div>
-                                    <input type="number" formControlName="salary" formGroupName="employee"
-                                        class="input input-bordered w-full pl-8 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md"
-                                        placeholder="0.00" />
                                 </div>
-                            </div>
 
-                            <!-- Full Name -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Full Name</span></label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-                                        </svg>
+                                <!-- Full Name -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Full
+                                            Name</span></label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                                            </svg>
+                                        </div>
+                                        <input type="text" formControlName="fullName"
+                                            class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                                     </div>
-                                    <input type="text" formControlName="fullName"
-                                        class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                                 </div>
-                            </div>
 
-                            <!-- Gender -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Gender</span></label>
-                                <select formControlName="gender"
-                                    class="select select-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md font-normal">
-                                    <option>Male</option>
-                                    <option>Female</option>
-                                    <option>Other</option>
-                                </select>
-                            </div>
+                                <!-- Gender -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Gender</span></label>
+                                    <select formControlName="gender"
+                                        class="select select-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md font-normal">
+                                        <option>Male</option>
+                                        <option>Female</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
 
-                            <!-- Date of Birth -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Date of
-                                        Birth</span></label>
-                                <input type="date" formControlName="dateOfBirth"
-                                    class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
-                                <label class="label pb-0"><span class="label-text-alt text-slate-400 text-xs">Format:
-                                        YYYY-MM-DD</span></label>
-                            </div>
+                                <!-- Date of Birth -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Date of
+                                            Birth</span></label>
+                                    <input type="date" formControlName="dateOfBirth"
+                                        class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
+                                    <label class="label pb-0"><span
+                                            class="label-text-alt text-slate-400 text-xs">Format:
+                                            YYYY-MM-DD</span></label>
+                                </div>
 
-                            <!-- Age -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Age</span></label>
-                                <input type="number" formControlName="age"
-                                    class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
-                            </div>
+                                <!-- Age -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Age</span></label>
+                                    <input type="number" formControlName="age"
+                                        class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
+                                </div>
 
-                            <!-- Contact Number -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Contact
-                                        Number</span></label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                                        </svg>
+                                <!-- Contact Number -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Contact
+                                            Number</span></label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                                            </svg>
+                                        </div>
+                                        <input type="text" formControlName="contactNumber"
+                                            class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                                     </div>
-                                    <input type="text" formControlName="contactNumber"
-                                        class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                                 </div>
-                            </div>
 
-                            <!-- Email -->
-                            <div class="form-control md:col-span-2">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Email</span></label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-                                        </svg>
+                                <!-- Email -->
+                                <div class="form-control md:col-span-2">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Email</span></label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                                            </svg>
+                                        </div>
+                                        <input type="email" formControlName="email"
+                                            class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                                     </div>
-                                    <input type="email" formControlName="email"
-                                        class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                                 </div>
-                            </div>
 
-                            <!-- Current Address -->
-                            <div class="form-control md:col-span-2">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Current
-                                        Address</span></label>
-                                <textarea formControlName="currentAddress"
-                                    class="textarea textarea-bordered h-24 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md"></textarea>
-                            </div>
+                                <!-- Current Address -->
+                                <div class="form-control md:col-span-2">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Current
+                                            Address</span></label>
+                                    <textarea formControlName="currentAddress"
+                                        class="textarea textarea-bordered h-24 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md"></textarea>
+                                </div>
 
-                            <!-- Permanent Address -->
-                            <div class="form-control md:col-span-2">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Permanent
-                                        Address</span></label>
-                                <textarea formControlName="permanentAddress"
-                                    class="textarea textarea-bordered h-24 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md"></textarea>
-                            </div>
+                                <!-- Permanent Address -->
+                                <div class="form-control md:col-span-2">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Permanent
+                                            Address</span></label>
+                                    <textarea formControlName="permanentAddress"
+                                        class="textarea textarea-bordered h-24 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md"></textarea>
+                                </div>
 
-                            <!-- Blood Group -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Blood Group</span></label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-                                        </svg>
+                                <!-- Blood Group -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Blood
+                                            Group</span></label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-slate-400">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                                            </svg>
+                                        </div>
+                                        <input type="text" formControlName="bloodGroup"
+                                            class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                                     </div>
-                                    <input type="text" formControlName="bloodGroup"
-                                        class="input input-bordered w-full pl-10 h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
                                 </div>
-                            </div>
 
-                            <!-- Marital Status -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Marital
-                                        Status</span></label>
-                                <select formControlName="maritalStatus"
-                                    class="select select-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md font-normal">
-                                    <option>Single</option>
-                                    <option>Married</option>
-                                    <option>Divorced</option>
-                                </select>
-                            </div>
+                                <!-- Marital Status -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Marital
+                                            Status</span></label>
+                                    <select formControlName="maritalStatus"
+                                        class="select select-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md font-normal">
+                                        <option>Single</option>
+                                        <option>Married</option>
+                                        <option>Divorced</option>
+                                    </select>
+                                </div>
 
-                            <!-- Referenced By -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Referenced
-                                        By</span></label>
-                                <input type="text" formControlName="referencedBy"
-                                    class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
-                            </div>
+                                <!-- Referenced By -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Referenced
+                                            By</span></label>
+                                    <input type="text" formControlName="referencedBy"
+                                        class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
+                                </div>
 
-                            <!-- Number -->
-                            <div class="form-control">
-                                <label class="label pt-0 pb-2"><span
-                                        class="label-text font-medium text-slate-500 text-sm">Number</span></label>
-                                <input type="text" formControlName="referencedByNumber"
-                                    class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
-                            </div>
+                                <!-- Number -->
+                                <div class="form-control">
+                                    <label class="label pt-0 pb-2"><span
+                                            class="label-text font-medium text-slate-500 text-sm">Number</span></label>
+                                    <input type="text" formControlName="referencedByNumber"
+                                        class="input input-bordered w-full h-11 text-slate-700 bg-white border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md" />
+                                </div>
+                            </ng-container>
                         </div>
                     </app-section-header>
 

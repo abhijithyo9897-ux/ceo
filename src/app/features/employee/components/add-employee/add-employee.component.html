@@ -1,0 +1,148 @@
+<div class="p-6 max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">New Employee Registration</h1>
+        <a routerLink="/employee" class="btn btn-outline">Cancel</a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+
+            <!-- Tabs -->
+            <div class="tabs tabs-boxed mb-6 bg-base-200">
+                <a class="tab" [class.tab-active]="activeTab() === 'personal'" (click)="setTab('personal')">1.
+                    Personal</a>
+                <a class="tab" [class.tab-active]="activeTab() === 'employment'" (click)="setTab('employment')">2.
+                    Employment</a>
+                <a class="tab" [class.tab-active]="activeTab() === 'bank'" (click)="setTab('bank')">3. Bank Details</a>
+            </div>
+
+            <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+                <!-- Personal Details Tab -->
+                <div *ngIf="activeTab() === 'personal'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Full Name *</span></label>
+                        <input type="text" formControlName="fullName" class="input input-bordered"
+                            placeholder="John Doe" />
+                        <span *ngIf="employeeForm.get('fullName')?.touched && employeeForm.get('fullName')?.invalid"
+                            class="text-error text-xs mt-1">Required</span>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Email *</span></label>
+                        <input type="email" formControlName="email" class="input input-bordered"
+                            placeholder="john@company.com" />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Contact Number *</span></label>
+                        <input type="text" formControlName="contactNumber" class="input input-bordered"
+                            placeholder="+1 234..." />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Date of Birth *</span></label>
+                        <input type="date" formControlName="dateOfBirth" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Gender</span></label>
+                        <select formControlName="gender" class="select select-bordered">
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Tier Selection</span></label>
+                        <select formControlName="tier" class="select select-bordered">
+                            <option value="T1">Tier 1 (Executive)</option>
+                            <option value="T2">Tier 2 (Manager)</option>
+                            <option value="T3">Tier 3 (Staff)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control md:col-span-2">
+                        <label class="label"><span class="label-text">Current Address</span></label>
+                        <textarea formControlName="currentAddress" class="textarea textarea-bordered h-24"></textarea>
+                    </div>
+                </div>
+
+                <!-- Employment Details Tab -->
+                <div *ngIf="activeTab() === 'employment'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Department *</span></label>
+                        <select formControlName="department" class="select select-bordered">
+                            <option value="">Select...</option>
+                            <option>Engineering</option>
+                            <option>HR</option>
+                            <option>Sales</option>
+                            <option>Finance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Designation *</span></label>
+                        <input type="text" formControlName="designation" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Date of Joining *</span></label>
+                        <input type="date" formControlName="dateOfJoining" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Base Salary *</span></label>
+                        <input type="number" formControlName="salary" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Work Location</span></label>
+                        <select formControlName="workLocation" class="select select-bordered">
+                            <option>Office</option>
+                            <option>Remote</option>
+                            <option>Hybrid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Bank Details Tab -->
+                <div *ngIf="activeTab() === 'bank'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Bank Name</span></label>
+                        <input type="text" formControlName="bankName" class="input input-bordered" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Account Number</span></label>
+                        <input type="text" formControlName="accountNumber" class="input input-bordered" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">IFSC Code</span></label>
+                        <input type="text" formControlName="ifscCode" class="input input-bordered" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">PAN Number</span></label>
+                        <input type="text" formControlName="panNumber" class="input input-bordered" />
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card-actions justify-end mt-8 pt-4 border-t border-base-200">
+                    <button type="button" class="btn" *ngIf="activeTab() !== 'personal'"
+                        (click)="activeTab() === 'bank' ? setTab('employment') : setTab('personal')">Back</button>
+
+                    <button type="button" class="btn btn-primary" *ngIf="activeTab() !== 'bank'"
+                        (click)="activeTab() === 'personal' ? setTab('employment') : setTab('bank')">Next</button>
+
+                    <button type="submit" class="btn btn-success text-white" *ngIf="activeTab() === 'bank'"
+                        [disabled]="isLoading()">
+                        <span *ngIf="isLoading()" class="loading loading-spinner"></span>
+                        Save Employee
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

@@ -8,11 +8,16 @@ import { EmployeeData } from '../models/employee.model';
 })
 export class EmployeeService {
     private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:8080/api';
+    private apiUrl = 'http://localhost:8080/api'; // Gateway URL
 
     // Get Next Employee ID based on Tier
     getNextEmpId(tier: string): Observable<string> {
         return this.http.get(`${this.apiUrl}/employee/getNextEmpId?tier=${tier}`, { responseType: 'text' });
+    }
+
+    // Get All Employees
+    getAllEmployees(): Observable<any[]> {
+        return this.http.get<any[]>(`${this.apiUrl}/employees`);
     }
 
     // Global Registration (Save Employee button)
