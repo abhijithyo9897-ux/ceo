@@ -9,6 +9,10 @@ export const EMPLOYEE_ROUTES: Routes = [
         path: 'register',
         loadComponent: () => import('./components/add-employee/add-employee.component').then(m => m.AddEmployeeComponent)
     },
+    {
+        path: 'edit/:id',
+        loadComponent: () => import('./components/add-employee/add-employee.component').then(m => m.AddEmployeeComponent)
+    },
     // Optional: Route for editing/viewing existing employee
     {
         path: 'profile/:id',

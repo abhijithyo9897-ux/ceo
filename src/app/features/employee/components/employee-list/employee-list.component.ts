@@ -37,4 +37,8 @@ export class EmployeeListComponent {
     onAddEmployee() {
         this.router.navigate(['/employee/register']);
     }
+
+    onEditEmployee(id: string) {
+        this.router.navigate(['/employee/edit', id]);
+    }
 }

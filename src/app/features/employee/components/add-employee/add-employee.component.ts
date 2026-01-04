@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { EmployeeService } from '../../services/employee.service';
 
 @Component({
@@ -10,13 +10,16 @@ import { EmployeeService } from '../../services/employee.service';
     imports: [CommonModule, ReactiveFormsModule],
     templateUrl: './add-employee.component.html',
 })
-export class AddEmployeeComponent {
+export class AddEmployeeComponent implements OnInit {
     private fb = inject(FormBuilder);
     private employeeService = inject(EmployeeService);
     private router = inject(Router);
+    private route = inject(ActivatedRoute);
 
     activeTab = signal<string>('personal');
     isLoading = signal<boolean>(false);
+    isEditMode = signal<boolean>(false);
+    currentEmployeeId: string | null = null;
 
     employeeForm: FormGroup = this.fb.group({
         // Personal
@@ -65,6 +68,32 @@ export class AddEmployeeComponent {
         esiNumber: ['']
     });
 
+    ngOnInit() {
+        this.route.paramMap.subscribe(params => {
+            const id = params.get('id');
+            if (id) {
+                this.isEditMode.set(true);
+                this.currentEmployeeId = id;
+                this.loadEmployee(id);
+            }
+        });
+    }
+
+    loadEmployee(id: string) {
+        this.isLoading.set(true);
+        this.employeeService.getEmployeeById(id).subscribe({
+            next: (data) => {
+                this.employeeForm.patchValue(data);
+                this.isLoading.set(false);
+            },
+            error: (err) => {
+                console.error('Error loading employee', err);
+                this.isLoading.set(false);
+                // Optional: navigate back or show error
+            }
+        });
+    }
+
     setTab(tab: string) {
         this.activeTab.set(tab);
     }
@@ -73,6 +102,11 @@ export class AddEmployeeComponent {
         if (this.employeeForm.valid) {
             this.isLoading.set(true);
             const employeeData = this.employeeForm.value;
+
+            // Include ID for update
+            if (this.isEditMode() && this.currentEmployeeId) {
+                employeeData.employeeId = this.currentEmployeeId;
+            }
 
             // Calculate age helper
             if (employeeData.dateOfBirth) {
@@ -88,7 +122,7 @@ export class AddEmployeeComponent {
                     this.router.navigate(['/employee']);
                 },
                 error: (err) => {
-                    console.error('Error registering employee', err);
+                    console.error('Error saving employee', err);
                     this.isLoading.set(false);
                 }
             });

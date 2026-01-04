@@ -20,6 +20,11 @@ export class EmployeeService {
         return this.http.get<any[]>(`${this.apiUrl}/employees`);
     }
 
+    // Get Single Employee by ID
+    getEmployeeById(id: string): Observable<any> {
+        return this.http.get<any>(`${this.apiUrl}/employees/${id}`);
+    }
+
     // Global Registration (Save Employee button)
     registerEmployee(data: EmployeeData): Observable<any> {
         return this.http.post(`${this.apiUrl}/employees/register`, data);
